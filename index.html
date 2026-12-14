@@ -137,85 +137,134 @@ header .btn{min-height:46px;padding:0 20px;font-size:14px}
 <div class="mq" aria-hidden="true"><div id="mq"></div></div>
 
 <style>
-.sim{background:var(--creme);padding:96px 0 100px}
+.sim{background:radial-gradient(900px 500px at 85% 0%,#0c6b3d,transparent 60%),linear-gradient(170deg,#00492b,#062e18);color:#fff;padding:96px 0 110px;position:relative;overflow:hidden}
+.sim::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:60px 60px;mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);pointer-events:none}
+.sim .wrap{position:relative}
 .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px 48px;margin-bottom:36px}
 .head h2{font-size:clamp(32px,3.8vw,48px);font-weight:900;max-width:15em;color:var(--v2)}
 .head p{color:var(--mute);max-width:33em;margin:0;font-size:17px}
-.rooms{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin-bottom:18px;scrollbar-width:none}
-.rooms button{flex:none;display:flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:700 15px Montserrat;color:var(--ink);cursor:pointer;transition:all .15s}
-.rooms button svg{width:20px;height:20px}
-.rooms button:hover{border-color:var(--v3)}
-.rooms button[aria-pressed=true]{background:var(--v);border-color:var(--v);color:#fff;box-shadow:0 10px 22px -12px rgba(0,73,43,.8)}
-.simgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
-.stage{position:relative;border-radius:22px;overflow:hidden;background:#d9d4ca;box-shadow:0 40px 70px -45px rgba(10,52,28,.6)}
+.sim .head h2{color:#fff}.sim .head p{color:rgba(255,255,255,.78)}.sim .kick{color:var(--ouro2)}
+.passos{display:flex;flex-wrap:wrap;gap:8px 22px;margin:-12px 0 30px;font:700 13.5px Montserrat;color:rgba(255,255,255,.7)}
+.passos span{display:flex;align-items:center;gap:8px}.passos b{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:12px;color:var(--ouro2)}
+.rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.rooms button{position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;cursor:pointer;aspect-ratio:16/9;background:#0a341c;box-shadow:0 0 0 1px rgba(255,255,255,.12);transition:transform .25s,box-shadow .25s;text-align:left;color:#fff}
+.rooms button img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .3s;filter:saturate(.85) brightness(.82)}
+.rooms button::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,25,12,.85))}
+.rooms button span{position:absolute;left:14px;bottom:11px;z-index:1;display:flex;align-items:center;gap:8px;font:800 16px Montserrat}
+.rooms button svg{width:18px;height:18px}
+.rooms button:hover{transform:translateY(-4px)}.rooms button:hover img{transform:scale(1.06);filter:none}
+.rooms button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ouro2),0 18px 40px -16px rgba(0,0,0,.6)}
+.rooms button[aria-pressed=true] img{filter:none}
+.rooms button[aria-pressed=true] span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ouro2);box-shadow:0 0 0 4px rgba(224,173,66,.3)}
+@media(max-width:760px){.rooms{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 8px;margin-inline:-4px}.rooms button{flex:0 0 62%;scroll-snap-align:start}}
+.stage{position:relative;border-radius:24px;overflow:hidden;background:#0a341c;box-shadow:0 50px 90px -40px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.1)}
+.stage:fullscreen{border-radius:0;display:grid;place-items:center;background:#000}.stage:fullscreen .sim-cv{max-height:100vh;width:auto;max-width:100%}
 .sim-cv{display:block;width:100%;height:auto;aspect-ratio:16/10}
-.loading{position:absolute;inset:0;display:grid;place-items:center;background:rgba(247,242,232,.6);font:700 14px Montserrat;color:var(--v);opacity:0;pointer-events:none;transition:opacity .2s}
+.loading{position:absolute;inset:0;display:grid;place-items:center;background:rgba(6,46,24,.55);font:800 14px Montserrat;color:#fff;opacity:0;pointer-events:none;transition:opacity .2s;z-index:4}
 .loading.on{opacity:1}
-.cmpbtn{position:absolute;right:14px;top:14px;z-index:3;display:flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:99px;border:0;background:rgba(255,255,255,.94);font:800 13px Montserrat;color:var(--v2);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.15);transition:transform .15s}
-.cmpbtn:hover{transform:translateY(-2px)}.cmpbtn[aria-pressed=true]{background:var(--v);color:#fff}
+.chip{position:absolute;left:16px;top:16px;z-index:3;background:rgba(255,255,255,.95);color:var(--ink);border-radius:16px;padding:10px 15px;box-shadow:0 8px 24px rgba(0,0,0,.2);font-size:13px;line-height:1.35;max-width:62%}
+.chip b{display:block;font:800 15px Montserrat;color:var(--v)}
+.tools{position:absolute;right:14px;top:14px;z-index:3;display:flex;gap:8px}
+.tools button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border-radius:99px;border:0;background:rgba(255,255,255,.95);font:800 13px Montserrat;color:var(--v2);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2);transition:transform .15s}
+.tools button:hover{transform:translateY(-2px)}.tools button[aria-pressed=true]{background:var(--ouro2);color:#2a1c02}
+.tools .ic{width:44px;padding:0;justify-content:center}
+@media(max-width:640px){.tools .tx{display:none}.tools button{width:44px;padding:0;justify-content:center}.chip{display:none}.dica{font-size:12px}}
 .handle{position:absolute;top:0;bottom:0;width:0;z-index:2;display:none;cursor:ew-resize;touch-action:none}
 .handle::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.35)}
-.handle b{position:absolute;top:50%;left:-24px;width:48px;height:48px;margin-top:-24px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.3);color:var(--v)}
+.handle b{position:absolute;top:50%;left:-26px;width:52px;height:52px;margin-top:-26px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.3);color:var(--v)}
 .stage.cmp .handle{display:block}.stage.cmp{cursor:ew-resize;touch-action:pan-y}
-.lbl{position:absolute;top:66px;z-index:2;display:none;background:rgba(10,52,28,.85);color:#fff;font:800 12px Montserrat;padding:6px 12px;border-radius:99px}
-.stage.cmp .lbl{display:block}.lbl.l{left:14px}.lbl.r{right:14px}
-.tagc span{animation:pop .45s both}.tagc span:nth-child(2){animation-delay:.08s}
-.sw button{animation:pop .5s both;animation-delay:calc(var(--i) * 40ms)}
-.sw button:active{transform:scale(.92)}
-.tagc{position:absolute;left:14px;bottom:14px;display:flex;gap:8px;flex-wrap:wrap}
-.tagc span{background:rgba(255,255,255,.93);border-radius:99px;padding:7px 13px;font:700 12.5px Montserrat;box-shadow:0 4px 14px rgba(0,0,0,.12)}
-.tagc i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;background-size:cover}
-.panel{background:#fff;border-radius:22px;padding:26px;border:1px solid var(--line)}
-.panel h3{font-size:16px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.panel h3 small{font:600 13.5px "Nunito Sans";color:var(--mute);text-align:right}
-.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:10px;margin:12px 0 24px}
-.sw button{aspect-ratio:1;border-radius:14px;border:0;cursor:pointer;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1),0 2px 6px rgba(0,0,0,.06);position:relative;transition:transform .15s}
-.sw button:hover{transform:translateY(-2px)}
-.sw button[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--v)}
-.sw button[aria-pressed=true]::after{content:"";position:absolute;right:-7px;top:-7px;width:22px;height:22px;border-radius:50%;background:var(--v) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat;border:2px solid #fff}
-.toggle{display:flex;align-items:center;gap:12px;font-size:15px;cursor:pointer;margin:-8px 0 22px;user-select:none}
-.toggle input{appearance:none;width:48px;height:28px;border-radius:99px;background:#d5cfc1;position:relative;cursor:pointer;flex:none;margin:0;transition:background .2s}
-.toggle input::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
-.toggle input:checked{background:var(--v)}.toggle input:checked::after{left:23px}
-.resumo{background:var(--vl);border-radius:14px;padding:14px 16px;font-size:14.5px;margin-bottom:14px;color:var(--v2)}
-.resumo b{font-family:Montserrat;font-weight:800}
-.panel .btn{width:100%}
-.prontas{margin-top:20px}
-.prontas p{margin:0 0 8px;font:800 13px Montserrat;color:var(--mute)}
-.prontas div{display:flex;flex-wrap:wrap;gap:8px}
-.prontas button{min-height:40px;padding:0 15px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font:700 13.5px Montserrat;cursor:pointer;color:var(--ink)}
-.prontas button:hover{border-color:var(--v);color:var(--v)}
-.nota{font-size:12.5px;color:var(--mute);margin:16px 0 0}
-@media(max-width:980px){.simgrid{grid-template-columns:1fr}}
+.lbl{position:absolute;bottom:16px;z-index:2;display:none;background:rgba(10,52,28,.88);color:#fff;font:800 12.5px Montserrat;padding:7px 13px;border-radius:99px}
+.stage.cmp .lbl{display:block}.lbl.l{left:16px}.lbl.r{right:16px}
+.dica{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;background:rgba(6,46,24,.82);color:#fff;font:700 13px Montserrat;padding:9px 16px;border-radius:99px;display:flex;align-items:center;gap:8px;transition:opacity .4s;pointer-events:none;white-space:nowrap}
+.dica.off{opacity:0}
+.stage.cmp .dica{opacity:0}
+.dock{position:relative;z-index:3;margin:-56px 22px 0;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);background:#fff;color:var(--ink);border-radius:24px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.mats{padding:22px 24px 18px;border-right:1px solid var(--line)}
+.tabs{display:flex;gap:6px;background:var(--creme);padding:5px;border-radius:99px;width:max-content;max-width:100%}
+.tabs button{border:0;background:transparent;min-height:42px;padding:0 18px;border-radius:99px;font:800 14px Montserrat;color:var(--mute);cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .2s}
+.tabs button i{font-style:normal;font-size:11px;background:var(--line);color:var(--mute);border-radius:99px;padding:2px 7px}
+.tabs button[aria-selected=true]{background:var(--v);color:#fff;box-shadow:0 6px 14px -6px rgba(0,73,43,.7)}
+.tabs button[aria-selected=true] i{background:rgba(255,255,255,.2);color:#fff}
+.tabs button.pulse{animation:pulse 1.2s 2}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(224,173,66,.45)}}
+.mh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.filt{display:flex;flex-wrap:wrap;gap:6px}
+.filt button{border:1.5px solid var(--line);background:#fff;min-height:36px;padding:0 13px;border-radius:99px;font:700 12.5px Montserrat;color:var(--mute);cursor:pointer}
+.filt button[aria-pressed=true]{border-color:var(--v);color:var(--v);background:var(--vl)}
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px 4px 12px;margin:0 -4px;scrollbar-width:thin}
+.car button{flex:0 0 128px;scroll-snap-align:start;border:0;background:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit;animation:pop .45s both;animation-delay:calc(var(--i) * 45ms)}
+.car .im{display:block;height:96px;border-radius:14px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);position:relative;transition:transform .2s,box-shadow .2s}
+.car button:hover .im{transform:translateY(-3px)}
+.car button[aria-pressed=true] .im{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--v)}
+.car button[aria-pressed=true] .im::after{content:"";position:absolute;right:-7px;top:-7px;width:24px;height:24px;border-radius:50%;background:var(--v) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat;border:2px solid #fff}
+.car b{display:block;font:800 13px/1.25 Montserrat;margin-top:9px}
+.car small{display:block;font-size:12px;color:var(--mute)}
+.res{padding:22px 24px;display:flex;flex-direction:column;gap:12px}
+.res h3{font-size:17px;font-weight:900;color:var(--v2)}
+.sel{display:grid;gap:8px}
+.sel div{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;background:var(--creme);border-radius:14px;padding:8px}
+.sel i{width:48px;height:48px;border-radius:10px;background-size:cover;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.sel span{font-size:12px;color:var(--mute);line-height:1.3}.sel b{display:block;font:800 13.5px Montserrat;color:var(--ink)}
+.toggle{display:flex;align-items:center;gap:12px;font-size:14px;cursor:pointer;user-select:none}
+.toggle input{appearance:none;width:46px;height:27px;border-radius:99px;background:#d5cfc1;position:relative;cursor:pointer;flex:none;margin:0;transition:background .2s}
+.toggle input::after{content:"";position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.toggle input:checked{background:var(--v)}.toggle input:checked::after{left:22px}
+.res .btn{width:100%}
+.nota{font-size:12px;color:var(--mute);margin:0}
+@media(max-width:980px){.dock{grid-template-columns:1fr;margin:-36px 10px 0}.mats{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:560px){.dock{margin:14px 0 0}.mats,.res{padding:18px 16px}}
+.insp{margin-top:44px}
+.insp h3{font-size:22px;font-weight:900;margin-bottom:16px}
+.insp>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.insp button{border:0;cursor:pointer;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#fff;border-radius:18px;padding:10px;text-align:left;font:inherit;transition:transform .2s,background .2s}
+.insp button:hover{transform:translateY(-4px);background:rgba(255,255,255,.12)}
+.insp .pv{display:grid;grid-template-columns:1fr 1fr;height:74px;border-radius:12px;overflow:hidden;margin-bottom:10px}
+.insp .pv i{background-size:cover}
+.insp b{display:block;font:800 14px Montserrat}.insp small{font-size:12px;color:rgba(255,255,255,.7)}
+@media(max-width:980px){.insp>div{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.insp>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="sim" id="simulador">
   <div class="wrap">
     <div class="head" data-r>
       <div><span class="kick">Simulador de ambientes</span><h2>Veja como fica antes de quebrar a primeira parede.</h2></div>
-      <p>Escolha o ambiente, toque num piso e numa pedra ou revestimento de parede. A luz, as sombras e os reflexos se ajustam na hora, e o botão Antes × Depois mostra a diferença.</p>
+      <p>Escolha o ambiente, o piso e a pedra ou revestimento da parede. A luz, as sombras e os reflexos se ajustam na hora, como se o material já estivesse lá.</p>
     </div>
+    <div class="passos" data-r><span><b>1</b>Escolha o ambiente</span><span><b>2</b>Toque num piso</span><span><b>3</b>Escolha a parede</span><span><b>4</b>Peça o orçamento</span></div>
     <div class="rooms" role="group" aria-label="Ambiente" id="roomBtns" data-r></div>
-    <div class="simgrid">
-      <div class="stage" id="stage" data-r="zoom">
-        <canvas id="mainCv" class="sim-cv" width="1440" height="900" role="img" aria-label="Simulação do ambiente com o piso e a parede escolhidos"></canvas>
-        <div class="loading" id="loading">Carregando ambiente…</div>
-        <button type="button" class="cmpbtn" id="cmpBtn" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v18M8 7l-4 5 4 5M16 7l4 5-4 5"/></svg>Antes × Depois</button>
-        <div class="handle" id="handle"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></b></div>
-        <span class="lbl l">Depois</span><span class="lbl r">Antes: obra crua</span>
-        <div class="tagc" id="tagc"></div>
+    <div class="stage" id="stage" data-r="zoom">
+      <canvas id="mainCv" class="sim-cv" width="1440" height="900" role="img" aria-label="Simulação do ambiente com o piso e a parede escolhidos"></canvas>
+      <div class="loading" id="loading">Carregando ambiente…</div>
+      <div class="chip" id="chip"></div>
+      <div class="tools">
+        <button type="button" id="cmpBtn" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v18M8 7l-4 5 4 5M16 7l4 5-4 5"/></svg><span class="tx">Antes × Depois</span></button>
+        <button type="button" class="ic" id="fsBtn" aria-label="Tela cheia" title="Tela cheia"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        <button type="button" class="ic" id="dlBtn" aria-label="Baixar foto da simulação" title="Baixar foto"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>
       </div>
-      <div class="panel" data-r="right" style="--d:2">
-        <h3>Piso <small id="floorName"></small></h3>
-        <div class="sw" id="floorSw" role="group" aria-label="Piso"></div>
-        <h3>Pedras e revestimentos de parede <small id="wallName"></small></h3>
-        <div class="sw" id="wallSw" role="group" aria-label="Parede"></div>
+      <div class="handle" id="handle"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></b></div>
+      <span class="lbl l">Depois</span><span class="lbl r">Antes: obra crua</span>
+      <div class="dica" id="dica"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v6M13 10a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7 6 6 0 0 1-5-3l-2-4a2 2 0 0 1 3-2l2 2"/></svg>Toque num material abaixo pra aplicar</div>
+    </div>
+    <div class="dock" data-r>
+      <div class="mats">
+        <div class="mh">
+          <div class="tabs" role="tablist" aria-label="Superfície">
+            <button type="button" role="tab" id="tabF" aria-selected="true">Piso <i>6</i></button>
+            <button type="button" role="tab" id="tabW" aria-selected="false">Parede <i>8</i></button>
+          </div>
+          <div class="filt" id="filt"></div>
+        </div>
+        <div class="car" id="car" role="group" aria-label="Materiais"></div>
+      </div>
+      <div class="res">
+        <h3>Sua combinação</h3>
+        <div class="sel"><div><i id="sumFi"></i><span>Piso<b id="sumF"></b></span></div><div><i id="sumWi"></i><span>Parede<b id="sumW"></b></span></div></div>
         <label class="toggle"><input type="checkbox" id="accent" checked> Revestir só a parede de destaque</label>
-        <div class="resumo" id="resumo"></div>
-        <a class="btn b-verde" id="quero" href="https://wa.me/5554984468562" target="_blank" rel="noopener">Quero orçar essa combinação</a>
-        <div class="prontas"><p>Combinações prontas</p><div id="prontas"></div></div>
+        <a class="btn b-ouro" id="quero" href="https://wa.me/5554984468562" target="_blank" rel="noopener">Quero orçar essa combinação</a>
         <p class="nota">Simulação ilustrativa. Consulte na loja os modelos, formatos e cores disponíveis.</p>
       </div>
     </div>
+    <div class="insp" data-r><h3>Inspirações prontas</h3><div id="prontas"></div></div>
   </div>
 </section>
 
@@ -543,26 +592,26 @@ function relevo3d() {   // cerâmica branca com relevo em ondas (30 x 60 cm)
 
 /* catálogo: k = intensidade do brilho (reflexo) */
 const FLOORS = [
-  { id: 'madeira', nome: 'Porcelanato amadeirado', fmt: 'Régua 20×120', k: 1, t: () => wood(7, ['#9a7d5e', '#917558', '#a28565', '#8a6e52', '#977a5b']) },
-  { id: 'marmore', nome: 'Porcelanato marmorizado', fmt: '90×90 polido', k: 5, t: () => marble(11, ['#f5f3ef', '#ebe8e2'], ['rgba(120,120,128,A)', 'rgba(150,140,120,A)'], .9) },
-  { id: 'cimento', nome: 'Cimento queimado', fmt: 'Porcelanato 120×120', k: 1, t: () => cement(3, '#8f8e8b') },
-  { id: 'hidraulico', nome: 'Ladrilho hidráulico', fmt: '20×20', k: 1.3, t: hydraulic },
-  { id: 'travertino', nome: 'Travertino bege', fmt: '60×120', k: 2.2, t: () => travertine(5) },
-  { id: 'grafite', nome: 'Grafite acetinado', fmt: '60×60', k: 3, t: () => stone(9, '#4a4c4f') },
+  { id: 'madeira', tipo: 'Porcelanato', nome: 'Porcelanato amadeirado', fmt: 'Régua 20×120', k: 1, t: () => wood(7, ['#9a7d5e', '#917558', '#a28565', '#8a6e52', '#977a5b']) },
+  { id: 'marmore', tipo: 'Porcelanato', nome: 'Porcelanato marmorizado', fmt: '90×90 polido', k: 5, t: () => marble(11, ['#f5f3ef', '#ebe8e2'], ['rgba(120,120,128,A)', 'rgba(150,140,120,A)'], .9) },
+  { id: 'cimento', tipo: 'Porcelanato', nome: 'Cimento queimado', fmt: 'Porcelanato 120×120', k: 1, t: () => cement(3, '#8f8e8b') },
+  { id: 'hidraulico', tipo: 'Cerâmica', nome: 'Ladrilho hidráulico', fmt: '20×20', k: 1.3, t: hydraulic },
+  { id: 'travertino', tipo: 'Porcelanato', nome: 'Travertino bege', fmt: '60×120', k: 2.2, t: () => travertine(5) },
+  { id: 'grafite', tipo: 'Porcelanato', nome: 'Grafite acetinado', fmt: '60×60', k: 3, t: () => stone(9, '#4a4c4f') },
 ];
 const WALLS = [
-  { id: 'canjiquinha', nome: 'Pedra canjiquinha', fmt: 'Filete natural', k: .2, t: () => filete(13, ['#b9a98f', '#a8987e', '#c9bba1', '#9c8b72', '#b3a184', '#8f7f69']) },
-  { id: 'saotome', nome: 'Pedra São Tomé', fmt: 'Cacos retangulares', k: .35, t: () => saoTome(17) },
-  { id: 'ferro', nome: 'Filete pedra ferro', fmt: 'Filete natural', k: .45, t: () => filete(29, ['#4b4743', '#5a544e', '#3f3b38', '#625a51', '#544c44', '#6e6153'], '#1c1a18') },
-  { id: 'relevo', nome: 'Cerâmica 3D ondas', fmt: '30×60 relevo', k: 1.5, t: relevo3d },
-  { id: 'metro', nome: 'Cerâmica metrô branca', fmt: '10×20', k: 5, t: subway },
-  { id: 'tijolo', nome: 'Plaqueta tijolinho', fmt: '6×23', k: 0, t: () => brick(8) },
-  { id: 'marmoreP', nome: 'Porcelanato marmorizado', fmt: '60×120', k: 4, t: () => marble(21, ['#f2efe9', '#e5e0d7'], ['rgba(110,110,118,A)', 'rgba(170,150,110,A)'], .6) },
-  { id: 'floresta', nome: 'Cerâmica verde floresta', fmt: '7,5×30', k: 5, t: () => greenTile(6) },
+  { id: 'canjiquinha', tipo: 'Pedra natural', nome: 'Pedra canjiquinha', fmt: 'Filete natural', k: .2, t: () => filete(13, ['#b9a98f', '#a8987e', '#c9bba1', '#9c8b72', '#b3a184', '#8f7f69']) },
+  { id: 'saotome', tipo: 'Pedra natural', nome: 'Pedra São Tomé', fmt: 'Cacos retangulares', k: .35, t: () => saoTome(17) },
+  { id: 'ferro', tipo: 'Pedra natural', nome: 'Filete pedra ferro', fmt: 'Filete natural', k: .45, t: () => filete(29, ['#4b4743', '#5a544e', '#3f3b38', '#625a51', '#544c44', '#6e6153'], '#1c1a18') },
+  { id: 'relevo', tipo: 'Cerâmica', nome: 'Cerâmica 3D ondas', fmt: '30×60 relevo', k: 1.5, t: relevo3d },
+  { id: 'metro', tipo: 'Cerâmica', nome: 'Cerâmica metrô branca', fmt: '10×20', k: 5, t: subway },
+  { id: 'tijolo', tipo: 'Cerâmica', nome: 'Plaqueta tijolinho', fmt: '6×23', k: 0, t: () => brick(8) },
+  { id: 'marmoreP', tipo: 'Porcelanato', nome: 'Porcelanato marmorizado', fmt: '60×120', k: 4, t: () => marble(21, ['#f2efe9', '#e5e0d7'], ['rgba(110,110,118,A)', 'rgba(170,150,110,A)'], .6) },
+  { id: 'floresta', tipo: 'Cerâmica', nome: 'Cerâmica verde floresta', fmt: '7,5×30', k: 5, t: () => greenTile(6) },
 ];
 const TEX = { base: paint('#ebe7df', 1) }; TEX.base.k = .6;
 [...FLOORS, ...WALLS].forEach(o => { TEX[o.id] = o.t(); TEX[o.id].k = o.k; });
-const thumb = id => { const t = TEX[id], S = 132, c = cv(S, S), x = c.getContext('2d'); const pxm = t.c.width / t.mw, sc = S / (.5 * pxm); const p = x.createPattern(t.c, 'repeat'); p.setTransform(new DOMMatrix([sc, 0, 0, sc, 0, 0])); x.fillStyle = p; x.fillRect(0, 0, S, S); return c.toDataURL('image/jpeg', .85); };
+const thumb = id => { const t = TEX[id], S = 220, c = cv(S, S), x = c.getContext('2d'); const pxm = t.c.width / t.mw, sc = S / (.5 * pxm); const p = x.createPattern(t.c, 'repeat'); p.setTransform(new DOMMatrix([sc, 0, 0, sc, 0, 0])); x.fillStyle = p; x.fillRect(0, 0, S, S); return c.toDataURL('image/jpeg', .85); };
 
 const ROOMS = {
   sala: { nome: 'Sala', piso: 'madeira', parede: 'canjiquinha' },
@@ -688,41 +737,58 @@ class Sim {
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ================= simulador principal ================= */
-const st = { room: 'sala', floor: 'madeira', wall: 'canjiquinha', accent: true };
+const st = { room: 'sala', floor: 'madeira', wall: 'canjiquinha', accent: true, tab: 'floor', filt: 'Todos' };
 const main = new Sim($('mainCv'));
-if (main.fallback) $('mainCv').insertAdjacentHTML('afterend', '<p style="position:absolute;inset:auto 0 0 0;margin:0;padding:10px;background:#fff;font-size:14px">Seu navegador não suporta o simulador 3D. Tente pelo Chrome, Edge ou Safari atualizados.</p>');
-$('roomBtns').innerHTML = Object.entries(ROOMS).map(([k, r]) => `<button type="button" data-room="${k}" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>${r.nome}</button>`).join('');
+if (main.fallback) $('mainCv').insertAdjacentHTML('afterend', '<p style="position:absolute;inset:auto 0 0 0;margin:0;padding:10px;background:#fff;color:#13221a;font-size:14px">Seu navegador não suporta o simulador 3D. Tente pelo Chrome, Edge ou Safari atualizados.</p>');
+$('roomBtns').innerHTML = Object.entries(ROOMS).map(([k, r]) => `<button type="button" data-room="${k}" aria-pressed="false" aria-label="${r.nome}"><img src="assets/amb-${k}.jpg" alt="" loading="lazy"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>${r.nome}</span></button>`).join('');
 const TH = {}; [...FLOORS, ...WALLS].forEach(o => TH[o.id] = thumb(o.id));
-const sw = (list, box, key) => { box.innerHTML = list.map((o, i) => `<button type="button" data-${key}="${o.id}" aria-pressed="false" aria-label="${o.nome}" title="${o.nome}" style="--i:${i};background-image:url(${TH[o.id]})"></button>`).join(''); };
-sw(FLOORS, $('floorSw'), 'floor'); sw(WALLS, $('wallSw'), 'wall');
+const F = id => FLOORS.find(o => o.id === id), Wl = id => WALLS.find(o => o.id === id);
+const FILT = { floor: ['Todos', 'Porcelanato', 'Cerâmica'], wall: ['Todos', 'Pedra natural', 'Cerâmica', 'Porcelanato'] };
+const FL = { 'Todos': 'Todos', 'Porcelanato': 'Porcelanatos', 'Cerâmica': 'Cerâmicas', 'Pedra natural': 'Pedras naturais' };
+function drawCar() {
+  const list = (st.tab === 'floor' ? FLOORS : WALLS).filter(o => st.filt === 'Todos' || o.tipo === st.filt), key = st.tab === 'floor' ? 'floor' : 'wall';
+  $('car').innerHTML = list.map((o, i) => `<button type="button" data-${key}="${o.id}" aria-pressed="${st[key] === o.id}" style="--i:${i}"><span class="im" style="background-image:url(${TH[o.id]})"></span><b>${o.nome}</b><small>${o.tipo} · ${o.fmt}</small></button>`).join('');
+  $('filt').innerHTML = FILT[st.tab].map(f => `<button type="button" data-filt="${f}" aria-pressed="${st.filt === f}">${FL[f]}</button>`).join('');
+  $('tabF').setAttribute('aria-selected', st.tab === 'floor'); $('tabW').setAttribute('aria-selected', st.tab === 'wall');
+}
 const PRONTAS = [['Rústico', 'sala', 'madeira', 'saotome', true], ['Industrial', 'cozinha', 'cimento', 'tijolo', true], ['Clássico', 'banheiro', 'marmore', 'marmoreP', false],
   ['Retrô', 'cozinha', 'hidraulico', 'floresta', true], ['Aconchego', 'quarto', 'travertino', 'relevo', true], ['Moderno', 'sala', 'grafite', 'ferro', true]];
-$('prontas').innerHTML = PRONTAS.map((p, i) => `<button type="button" data-p="${i}">${p[0]}</button>`).join('');
-const F = id => FLOORS.find(o => o.id === id), Wl = id => WALLS.find(o => o.id === id);
+$('prontas').innerHTML = PRONTAS.map((p, i) => `<button type="button" data-p="${i}"><span class="pv"><i style="background-image:url(${TH[p[2]]})"></i><i style="background-image:url(${TH[p[3]]})"></i></span><b>${p[0]}</b><small>${ROOMS[p[1]].nome} · ${F(p[2]).nome.split(' ')[0]} + ${Wl(p[3]).nome.split(' ').slice(-1)[0]}</small></button>`).join('');
 const msg = () => `Olá! Montei no simulador do site: ${ROOMS[st.room].nome.toLowerCase()} com piso ${F(st.floor).nome} (${F(st.floor).fmt}) e parede com ${Wl(st.wall).nome} (${Wl(st.wall).fmt})${st.accent ? ' só na parede de destaque' : ''}. Pode me passar um orçamento?`;
 let busy = 0;
 async function render() {
   document.querySelectorAll('[data-room]').forEach(b => b.setAttribute('aria-pressed', b.dataset.room === st.room));
-  document.querySelectorAll('[data-floor]').forEach(b => b.setAttribute('aria-pressed', b.dataset.floor === st.floor));
-  document.querySelectorAll('[data-wall]').forEach(b => b.setAttribute('aria-pressed', b.dataset.wall === st.wall));
+  document.querySelectorAll('#car [data-floor]').forEach(b => b.setAttribute('aria-pressed', b.dataset.floor === st.floor));
+  document.querySelectorAll('#car [data-wall]').forEach(b => b.setAttribute('aria-pressed', b.dataset.wall === st.wall));
   const f = F(st.floor), w = Wl(st.wall);
-  $('floorName').textContent = `${f.nome} · ${f.fmt}`; $('wallName').textContent = `${w.nome} · ${w.fmt}`; $('accent').checked = st.accent;
-  $('resumo').innerHTML = `<b>${ROOMS[st.room].nome}</b> com piso <b>${f.nome}</b> e parede <b>${w.nome}</b>${st.accent ? ' na parede de destaque' : ''}.`;
-  $('tagc').innerHTML = `<span><i style="background-image:url(${TH[st.floor]})"></i>${f.nome}</span><span><i style="background-image:url(${TH[st.wall]})"></i>${w.nome}</span>`;
+  $('sumF').textContent = f.nome; $('sumW').textContent = w.nome; $('sumFi').style.backgroundImage = `url(${TH[f.id]})`; $('sumWi').style.backgroundImage = `url(${TH[w.id]})`;
+  $('accent').checked = st.accent;
+  $('chip').innerHTML = `<b>${ROOMS[st.room].nome}</b>${f.nome} + ${w.nome.toLowerCase()}`;
   $('quero').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg())}`;
   const id = ++busy, t = setTimeout(() => id === busy && $('loading').classList.add('on'), 150);
   try { await main.show(st.room, st.floor, st.wall, st.accent); } catch (e) { console.error(e); }
   clearTimeout(t); if (id === busy) $('loading').classList.remove('on');
 }
+let touched = false;
 document.addEventListener('click', e => {
+  const fb = e.target.closest('[data-filt]'); if (fb) { st.filt = fb.dataset.filt; drawCar(); render(); return; }
   const b = e.target.closest('[data-room],[data-floor],[data-wall],[data-p]'); if (!b) return;
-  if (b.dataset.room) { const r = ROOMS[b.dataset.room]; Object.assign(st, { room: b.dataset.room, floor: r.piso, wall: r.parede }); }
-  else if (b.dataset.floor) st.floor = b.dataset.floor;
+  if (b.dataset.room) { const r = ROOMS[b.dataset.room]; Object.assign(st, { room: b.dataset.room, floor: r.piso, wall: r.parede }); drawCar(); }
+  else if (b.dataset.floor) { st.floor = b.dataset.floor; if (!touched) { $('tabW').classList.add('pulse'); setTimeout(() => $('tabW').classList.remove('pulse'), 2500); } }
   else if (b.dataset.wall) st.wall = b.dataset.wall;
-  else { const p = PRONTAS[+b.dataset.p]; Object.assign(st, { room: p[1], floor: p[2], wall: p[3], accent: p[4] }); }
+  else { const p = PRONTAS[+b.dataset.p]; Object.assign(st, { room: p[1], floor: p[2], wall: p[3], accent: p[4] }); drawCar(); $('stage').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); }
+  if (b.dataset.floor || b.dataset.wall) { touched = true; $('dica').classList.add('off'); }
   render();
 });
+$('tabF').addEventListener('click', () => { st.tab = 'floor'; st.filt = 'Todos'; drawCar(); });
+$('tabW').addEventListener('click', () => { st.tab = 'wall'; st.filt = 'Todos'; drawCar(); });
 $('accent').addEventListener('change', e => { st.accent = e.target.checked; render(); });
+$('fsBtn').addEventListener('click', () => { const s = $('stage'); try { document.fullscreenElement ? document.exitFullscreen() : (s.requestFullscreen || s.webkitRequestFullscreen).call(s); } catch (e) { } });
+$('dlBtn').addEventListener('click', () => {
+  try { const a = document.createElement('a'); a.href = $('mainCv').toDataURL('image/jpeg', .92); a.download = `dvitoria-${st.room}-${st.floor}-${st.wall}.jpg`; document.body.appendChild(a); a.click(); a.remove(); toast('Foto salva! Mande pra quem vai te ajudar a decidir.'); } catch (e) { }
+});
+const toast = t => { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 3200); };
+drawCar();
 render().then(() => { try { $('destImg').src = $('mainCv').toDataURL('image/jpeg', .82); } catch (e) { } });
 
 /* ================= vitrine do topo ================= */
