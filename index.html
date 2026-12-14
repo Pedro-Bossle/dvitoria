@@ -42,42 +42,84 @@ a{color:inherit}img{display:block;max-width:100%}
 <body>
 
 <style>
-.top{background:var(--v2);color:#d8e6dc;font-size:13.5px}
-.top .wrap{display:flex;justify-content:space-between;gap:12px;height:38px;align-items:center}
-.top a{text-decoration:none}.top span{display:flex;gap:18px}
-@media(max-width:700px){.top .hide{display:none}}
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;gap:18px}
-header .logo img{height:50px;width:auto}
-nav{display:flex;gap:30px;font:700 14.5px Montserrat}
-nav a{text-decoration:none;color:var(--ink);opacity:.8;position:relative;padding:6px 0}
-nav a:hover{opacity:1;color:var(--v)}
-header .btn{min-height:46px;padding:0 20px;font-size:14px}
-@media(max-width:980px){nav{display:none}}
-@media(max-width:520px){header .logo img{height:40px}header .btn span{display:none}header .btn{padding:0 14px}}
+.hdr{position:fixed;top:0;left:0;right:0;z-index:50;color:#fff;transition:background .35s,box-shadow .35s,color .35s}
+.hdr .wrap{display:flex;align-items:center;gap:20px;height:86px;transition:height .35s}
+.hdr.solid{background:rgba(255,255,255,.97);backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 10px 30px -18px rgba(10,52,28,.45)}
+.hdr.solid .wrap{height:70px}
+.logo{position:relative;display:block;flex:none}
+.logo img{height:50px;width:auto;transition:opacity .3s,height .35s}
+.logo .lg-c{position:absolute;left:0;top:0;opacity:0}
+.hdr.solid .logo .lg-c{opacity:1}.hdr.solid .logo .lg-w{opacity:0}.hdr.solid .logo img{height:44px}
+.nav{display:flex;gap:4px;margin:0 auto;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:5px;border-radius:99px;transition:background .35s,border-color .35s}
+.hdr.solid .nav{background:var(--creme);border-color:var(--line)}
+.nav a{position:relative;text-decoration:none;font:700 14px Montserrat;padding:10px 18px;border-radius:99px;color:inherit;opacity:.85;transition:background .2s,opacity .2s,color .2s}
+.nav a:hover{opacity:1;background:rgba(255,255,255,.12)}
+.hdr.solid .nav a:hover{background:#fff}
+.nav a.on{opacity:1;background:var(--ouro2);color:#2a1c02}
+.hdr.solid .nav a.on{background:var(--v);color:#fff}
+.hact{display:flex;align-items:center;gap:14px;flex:none}
+.hphone{display:flex;flex-direction:column;text-decoration:none;line-height:1.15;padding-left:14px;border-left:1px solid rgba(255,255,255,.2)}
+.hdr.solid .hphone{border-color:var(--line)}
+.hphone small{font-size:11.5px;opacity:.75;display:flex;align-items:center;gap:6px}
+.hphone small::before{content:"";width:7px;height:7px;border-radius:50%;background:#25d366;box-shadow:0 0 0 3px rgba(37,211,102,.25);animation:blink 2s infinite}
+.hphone b{font:800 15px Montserrat}
+@keyframes blink{50%{box-shadow:0 0 0 6px rgba(37,211,102,0)}}
+.hcta{min-height:46px;padding:0 20px;font-size:14px}
+.burger{display:none;width:48px;height:48px;border-radius:14px;border:0;background:rgba(255,255,255,.12);color:inherit;cursor:pointer;position:relative}
+.hdr.solid .burger{background:var(--vl);color:var(--v)}
+.burger i{position:absolute;left:14px;right:14px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .3s,opacity .2s,top .3s}
+.burger i:nth-child(1){top:16px}.burger i:nth-child(2){top:23px}.burger i:nth-child(3){top:30px}
+.menu-open .burger i:nth-child(1){top:23px;transform:rotate(45deg)}.menu-open .burger i:nth-child(2){opacity:0}.menu-open .burger i:nth-child(3){top:23px;transform:rotate(-45deg)}
+@media(max-width:1180px){.hphone{display:none}}
+@media(max-width:980px){.nav{display:none}.burger{display:block}.hact{margin-left:auto;gap:10px}}
+@media(max-width:560px){.hcta span{display:none}.hcta{width:48px;padding:0;border-radius:14px}.logo img{height:42px}.hdr.solid .logo img{height:38px}.hdr .wrap{height:74px}.hdr.solid .wrap{height:64px}}
+.menu-open .hdr{background:var(--v2);color:#fff;box-shadow:none}
+.menu-open .hdr .logo .lg-c{opacity:0}.menu-open .hdr .logo .lg-w{opacity:1}.menu-open .hdr .burger{background:rgba(255,255,255,.12);color:#fff}
+.menu{position:fixed;inset:0;z-index:49;background:radial-gradient(600px 400px at 100% 0%,#0c6b3d,transparent 70%),var(--v2);color:#fff;padding:100px 24px 30px;display:flex;flex-direction:column;gap:26px;overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .3s,transform .3s,visibility 0s .3s}
+.menu-open .menu{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s}
+.menu nav{display:grid;gap:4px}
+.menu nav a{display:flex;align-items:center;justify-content:space-between;text-decoration:none;font:900 30px/1.2 Montserrat;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);opacity:0;transform:translateX(-20px);transition:opacity .4s,transform .4s;transition-delay:calc(var(--i) * 60ms + 80ms)}
+.menu nav a::after{content:"→";color:var(--ouro2);font-size:24px}
+.menu-open .menu nav a{opacity:1;transform:none}
+.menu .mcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:18px;display:grid;gap:12px}
+.menu .mcard p{margin:0;font-size:14px;color:rgba(255,255,255,.75)}
+.menu .mcard a.btn{width:100%}
+.menu .mrow{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px}
+.menu .mrow a{color:#fff;font-weight:700}
+body.menu-open{overflow:hidden}
 </style>
-<div class="top"><div class="wrap">
-  <span><a href="https://wa.me/5554984468562" target="_blank" rel="noopener">WhatsApp (54) 98446-8562</a><a class="hide" href="tel:+555432264260">Fone (54) 3226-4260</a></span>
-  <span class="hide">Rua Fiorindo Fochesatto, 641 · Esplanada · Caxias do Sul</span>
-</div></div>
-<header>
+<header class="hdr" id="hdr">
   <div class="wrap">
-    <a class="logo" href="#topo" aria-label="D'Vitória Materiais de Construção — início"><img src="assets/logo.svg" alt="D'Vitória Materiais de Construção" width="208" height="50"></a>
-    <nav aria-label="Principal"><a href="#simulador">Simulador</a><a href="#produtos">Produtos</a><a href="#orcamento">Orçamento</a><a href="#loja">A loja</a></nav>
-    <a class="btn b-verde" href="https://wa.me/5554984468562?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>Pedir orçamento</span></a>
+    <a class="logo" href="#topo" aria-label="D'Vitória Materiais de Construção — início"><img class="lg-w" src="assets/logo-branca.svg" alt="D'Vitória Materiais de Construção" width="233" height="50"><img class="lg-c" src="assets/logo.svg" alt="" width="208" height="50"></a>
+    <nav class="nav" aria-label="Principal"><a href="#simulador">Simulador</a><a href="#produtos">Produtos</a><a href="#orcamento">Orçamento</a><a href="#loja">A loja</a></nav>
+    <div class="hact">
+      <a class="hphone" href="https://wa.me/5554984468562" target="_blank" rel="noopener"><small>Atendimento no WhatsApp</small><b>(54) 98446-8562</b></a>
+      <a class="btn b-ouro hcta" href="https://wa.me/5554984468562?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Pedir orçamento no WhatsApp"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>Pedir orçamento</span></a>
+      <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+    </div>
   </div>
 </header>
+<div class="menu" id="menu" aria-label="Menu">
+  <nav aria-label="Menu principal"><a href="#simulador" style="--i:0">Simulador</a><a href="#produtos" style="--i:1">Produtos</a><a href="#orcamento" style="--i:2">Orçamento</a><a href="#loja" style="--i:3">A loja</a></nav>
+  <div class="mcard">
+    <p>Manda a lista ou a foto do projeto que a gente monta o orçamento.</p>
+    <a class="btn b-ouro" href="https://wa.me/5554984468562?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Pedir orçamento no WhatsApp</a>
+    <a class="btn b-linha" href="https://wa.link/9ly65t" target="_blank" rel="noopener">Entrar no grupo VIP</a>
+  </div>
+  <div class="mrow"><a href="tel:+555432264260">(54) 3226-4260</a><a href="https://www.instagram.com/dvitoria.oficial/" target="_blank" rel="noopener">@dvitoria.oficial</a></div>
+  <div class="mrow" style="color:rgba(255,255,255,.7)">Rua Fiorindo Fochesatto, 641 · Esplanada · Caxias do Sul</div>
+</div>
 
 <style>
 .hero{position:relative;color:#fff;background:radial-gradient(1200px 700px at 80% -10%,#0c6b3d 0%,transparent 60%),linear-gradient(160deg,#00532f,#00492b 45%,#062e18);overflow:hidden}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(transparent,rgba(0,0,0,.18));pointer-events:none}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:54px;align-items:center;padding-top:70px;padding-bottom:84px}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:54px;align-items:center;padding-top:150px;padding-bottom:90px}
 .selo{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(224,173,66,.5);background:rgba(0,0,0,.15);padding:7px 16px 7px 8px;border-radius:999px;font:700 13.5px Montserrat;margin-bottom:26px}
 .selo b{background:var(--ouro2);color:#2a1c02;border-radius:99px;padding:3px 10px;font-weight:800}
 .hero h1{font-size:clamp(40px,5.3vw,66px);font-weight:900}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}.hero h1 .ln>span{display:inline-block;animation:up 1s cubic-bezier(.2,.7,.2,1) both}
 .hero h1 .ln:nth-child(2)>span{animation-delay:.12s}.hero h1 .ln:nth-child(3)>span{animation-delay:.24s}
-.hero .selo{animation:pop .7s .05s both}.hero .lead{animation:up .9s .35s both}.hero .ctas{animation:up .9s .48s both}.provas{animation:up .9s .6s both}
+.hero .selo{animation:pop .7s .05s both}.hero .lead{animation:up .9s .35s both}.hero .ctas{animation:up .9s .48s both}.vipcard{animation:up .9s .6s both}.trust{animation:up .9s .72s both}
 .hero-fig{animation:up 1.1s .25s cubic-bezier(.2,.7,.2,1) both}
 .hero .frame canvas{transform-origin:60% 60%;animation:kb 8.4s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
@@ -89,15 +131,29 @@ header .btn{min-height:46px;padding:0 20px;font-size:14px}
 .hero h1 em{font-style:normal;color:var(--ouro2)}
 .hero .lead{font-size:clamp(17px,1.5vw,19px);color:rgba(255,255,255,.86);max-width:31em;margin:24px 0 32px}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.provas{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14)}
-.provas div{font-size:14px;color:rgba(255,255,255,.75);line-height:1.35}
-.provas b{display:block;font:900 30px Montserrat;color:#fff;letter-spacing:-.02em}
+.vipcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;margin-top:30px;padding:16px 18px;border-radius:20px;text-decoration:none;color:#fff;background:rgba(0,0,0,.22);isolation:isolate;max-width:560px;transition:transform .25s}
+.vipcard::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),#e0ad42,#25d366,rgba(255,255,255,.1),#e0ad42);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 5s linear infinite;z-index:-1}
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spin{to{--a:360deg}}
+.vipcard:hover{transform:translateY(-3px)}
+.wa-ic{position:relative;width:52px;height:52px;border-radius:16px;background:#25d366;display:grid;place-items:center;color:#fff;box-shadow:0 10px 24px -8px rgba(37,211,102,.7)}
+.wa-ic::after{content:"";position:absolute;inset:-6px;border-radius:20px;border:2px solid rgba(37,211,102,.6);animation:ring 2.2s ease-out infinite}
+@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.25);opacity:0}}
+.vt b{display:flex;align-items:center;gap:8px;font:900 18px Montserrat}
+.vt b em{font-style:normal;font:800 10.5px Montserrat;background:var(--ouro2);color:#2a1c02;padding:3px 8px;border-radius:99px}
+.vt small{display:block;font-size:13.5px;color:rgba(255,255,255,.78);line-height:1.4;margin-top:3px}
+.vgo{font:800 14px Montserrat;color:var(--ouro2);white-space:nowrap}
+.vgo::after{content:" →";display:inline-block;transition:transform .2s}.vipcard:hover .vgo::after{transform:translateX(4px)}
+@media(max-width:520px){.vipcard{grid-template-columns:auto minmax(0,1fr)}.vgo{grid-column:1/-1;text-align:center;background:var(--ouro2);color:#2a1c02;border-radius:99px;padding:11px}}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.trust span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font:700 13px Montserrat;color:rgba(255,255,255,.9)}
+.trust svg{color:var(--ouro2);flex:none}.trust .cnt,.trust .cnt i{font-style:normal}
 .hero-fig{position:relative}
 .hero-fig .frame{border-radius:26px;overflow:hidden;box-shadow:0 50px 90px -40px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.12);position:relative;background:#0a341c}
 .pill{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);background:var(--v);border:2px solid var(--ouro2);border-radius:999px;padding:12px 26px;font:italic 800 clamp(13px,1.3vw,16px)/1.25 Montserrat;text-align:center;white-space:nowrap;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);z-index:2}
 .combo{position:absolute;left:16px;top:16px;background:rgba(255,255,255,.94);color:var(--ink);border-radius:14px;padding:9px 14px;font-size:13px;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:2;transition:opacity .3s}
 .combo b{font:800 14px Montserrat;display:block;color:var(--v)}
-@media(max-width:940px){.hero .wrap{grid-template-columns:1fr;padding-top:48px;gap:40px}.pill{white-space:normal;width:86%}}
+@media(max-width:940px){.hero .wrap{grid-template-columns:1fr;padding-top:118px;gap:40px}.pill{white-space:normal;width:86%}}
 </style>
 <section class="hero" id="topo">
   <div class="tiles" aria-hidden="true"><i style="--s:70px;--t:9s;left:4%;top:12%"></i><i style="--s:120px;--t:12s;left:44%;top:70%;--r:-8deg"></i><i style="--s:46px;--t:7s;left:50%;top:8%"></i><i style="--s:90px;--t:11s;right:3%;top:6%"></i><i style="--s:60px;--t:10s;left:20%;bottom:6%"></i><i style="--s:34px;--t:6s;right:8%;bottom:12%"></i></div>
@@ -108,12 +164,17 @@ header .btn{min-height:46px;padding:0 20px;font-size:14px}
       <p class="lead">Do básico ao acabamento, tudo num só lugar. Antes de escolher o piso, a pedra ou o revestimento da parede, veja como o seu ambiente vai ficar no nosso simulador.</p>
       <div class="ctas">
         <a class="btn b-ouro" href="#simulador">Simular meu ambiente</a>
-        <a class="btn b-linha" href="https://wa.me/5554984468562?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Orçamento no WhatsApp</a>
+        <a class="btn b-linha" href="https://wa.me/5554984468562?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Pedir orçamento</a>
       </div>
-      <div class="provas">
-        <div><b><span data-count="35">0</span>+</b>anos atendendo<br>a região</div>
-        <div><b>Do básico</b>ao acabamento,<br>numa loja só</div>
-        <div><b>Grupo VIP</b>ofertas direto<br>no WhatsApp</div>
+      <a class="vipcard" href="https://wa.link/9ly65t" target="_blank" rel="noopener">
+        <span class="wa-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></span>
+        <span class="vt"><b>Grupo VIP D'Vitória <em>GRÁTIS</em></b><small>Ofertas, lives e novidades antes de todo mundo, direto no seu WhatsApp.</small></span>
+        <span class="vgo">Quero entrar</span>
+      </a>
+      <div class="trust">
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13"/></svg><em class="cnt"><i data-count="35">0</i>+ anos em Caxias</em></span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>Pisos, pedras e revestimentos</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Esplanada</span>
       </div>
     </div>
     <div class="hero-fig">
@@ -289,7 +350,7 @@ header .btn{min-height:46px;padding:0 20px;font-size:14px}
 .cat.dest .ic{background:var(--ouro2);color:#2a1c02}
 .cat.dest a{color:var(--ouro2);font:800 15px Montserrat;text-decoration:none;margin-top:8px}
 @media(max-width:980px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.cats{grid-template-columns:1fr}.cat.dest{grid-column:auto;grid-row:auto;min-height:320px}}
+@media(max-width:640px){.cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cat{min-height:0;padding:16px 14px;gap:4px;border-radius:16px}.cat .ic{width:42px;height:42px;border-radius:12px;margin-bottom:8px}.cat .ic svg{width:21px;height:21px}.cat h3{font-size:15px}.cat p{font-size:13px;line-height:1.4}.cat.dest{grid-column:1/-1;grid-row:auto;min-height:300px;padding:22px}.cat.dest h3{font-size:24px}.cat.dest p{font-size:14.5px}.prod{padding:70px 0}}
 </style>
 <section class="prod" id="produtos">
   <div class="wrap">
@@ -308,7 +369,7 @@ header .btn{min-height:46px;padding:0 20px;font-size:14px}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;position:relative}
 .steps::before{content:"";position:absolute;left:54px;right:54px;top:54px;height:2px;background:linear-gradient(90deg,var(--ouro2),rgba(224,173,66,.2));transform:scaleX(0);transform-origin:left;transition:transform 1.4s .3s cubic-bezier(.2,.7,.2,1)}
 .steps.in::before{transform:none}
-@media(max-width:860px){.steps::before{display:none}}
+@media(max-width:860px){}
 .step .n{position:relative;z-index:1}
 .step{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:30px}
 .step .n{width:48px;height:48px;border-radius:50%;background:var(--ouro2);color:#2a1c02;display:grid;place-items:center;font:900 20px Montserrat;margin-bottom:20px}
@@ -317,9 +378,18 @@ header .btn{min-height:46px;padding:0 20px;font-size:14px}
 .vip{margin-top:22px;background:linear-gradient(100deg,#e9b84f,#c58f1c);color:#2a1c02;border-radius:22px;padding:28px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;position:relative}
 .vip h3{font-size:26px;font-weight:900}.vip p{margin:4px 0 0;font-weight:600}
 .vip .btn{background:var(--v2);color:#fff}
+.orc-cta{margin-top:26px}
+@media(max-width:860px){.orc-cta{width:100%;margin-top:4px}}
 .vip{overflow:hidden}.vip::after{content:"";position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:sh 4.5s ease-in-out infinite;left:-50%}
 @keyframes sh{0%,55%{left:-50%}100%{left:130%}}
-@media(max-width:860px){.steps{grid-template-columns:1fr}}
+@media(max-width:860px){.orc{padding:72px 0}
+.steps{grid-template-columns:1fr;gap:0;padding-left:4px}
+.steps::before{display:block;left:27px;right:auto;top:30px;bottom:60px;width:2px;height:auto;background:linear-gradient(var(--ouro2),rgba(224,173,66,.15));transform:scaleY(0);transform-origin:top}
+.steps.in::before{transform:none}
+.step{background:none;border:0;border-radius:0;padding:0 0 30px 70px;position:relative}
+.step .n{position:absolute;left:0;top:0;margin:0;width:50px;height:50px;box-shadow:0 0 0 6px var(--v2)}
+.step h3{font-size:20px;padding-top:12px}
+.vip{flex-direction:column;align-items:stretch;text-align:left;padding:24px}.vip .btn{width:100%}.vip h3{font-size:22px}}
 </style>
 <section class="orc" id="orcamento">
   <div class="wrap">
@@ -332,6 +402,7 @@ header .btn{min-height:46px;padding:0 20px;font-size:14px}
       <div class="step" data-r style="--d:3"><div class="n">2</div><h3>Receba o orçamento</h3><p>A equipe confere os itens, sugere o que falta e monta o orçamento pra você.</p></div>
       <div class="step" data-r style="--d:5"><div class="n">3</div><h3>Combine a retirada</h3><p>Aprovou? É só combinar com a equipe como você quer receber ou retirar o material.</p></div>
     </div>
+    <a class="btn b-ouro orc-cta" data-r href="https://wa.me/5554984468562?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Mandar minha lista no WhatsApp</a>
     <div class="vip" data-r>
       <div><h3>Entre no grupo VIP D'Vitória</h3><p>Ofertas, lives e novidades da loja direto no seu WhatsApp.</p></div>
       <a class="btn" href="https://wa.link/9ly65t" target="_blank" rel="noopener">Quero participar</a>
@@ -390,6 +461,7 @@ footer p{margin:0}
 .dvb i{width:20px;height:20px;border-radius:50%;background:#000;display:grid;place-items:center;font:800 12px Montserrat;font-style:normal;color:#fff;position:relative}
 .dvb i::after{content:"";position:absolute;right:3px;bottom:4px;width:5px;height:2px;background:#00d492}
 .dvb b{color:#00d492;font-weight:700}
+.menu-open .wafab,.menu-open .dvb{display:none}
 .wafab{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px -6px rgba(0,0,0,.4)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14.5px;z-index:70;transition:transform .3s;max-width:90vw;text-align:center}
 .toast{visibility:hidden}.toast.on{transform:translate(-50%,0);visibility:visible}
@@ -846,6 +918,17 @@ const CATS = [
 ];
 $('cats').innerHTML = CATS.map(([t, p, ic, d], i) => `<div class="cat${d ? ' dest' : ''}" data-r style="--d:${i % 4}">${d ? '<img alt="" aria-hidden="true" id="destImg">' : ''}<div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></div><h3>${t}</h3><p>${p}</p>${d ? '<a href="#simulador">Abrir o simulador →</a>' : ''}</div>`).join('');
 watch();
+/* header + menu */
+const hdr = $('hdr'), onScroll = () => hdr.classList.toggle('solid', scrollY > 30);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const setMenu = on => { document.body.classList.toggle('menu-open', on); $('burger').setAttribute('aria-expanded', on); $('burger').setAttribute('aria-label', on ? 'Fechar menu' : 'Abrir menu'); };
+$('burger').addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+$('menu').addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+const links = [...document.querySelectorAll('.nav a')];
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+['simulador', 'produtos', 'orcamento', 'loja'].forEach(id => spy.observe($(id)));
+$('topo') && new IntersectionObserver(es => { if (es[0].isIntersecting) links.forEach(a => a.classList.remove('on')); }, { rootMargin: '-45% 0px -50% 0px' }).observe($('topo'));
 }
 </script>
 </body>
