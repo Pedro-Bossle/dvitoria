@@ -27,6 +27,15 @@ a{color:inherit}img{display:block;max-width:100%}
 .kick{display:inline-flex;align-items:center;gap:10px;font:800 13px Montserrat;color:var(--v3);margin-bottom:14px}
 .kick::before{content:"";width:28px;height:3px;border-radius:3px;background:var(--ouro)}
 .ouro{color:var(--ouro2)}
+[data-r]{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0) * 90ms)}
+[data-r].in{opacity:1;transform:none}
+[data-r=zoom]{transform:scale(.94)}[data-r=left]{transform:translateX(-36px)}[data-r=right]{transform:translateX(36px)}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s;z-index:-1}
+.btn:hover::after{transform:translateX(120%)}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.06)}100%{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-18px) rotate(calc(var(--r,0deg) + 8deg))}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -66,6 +75,17 @@ header .btn{min-height:46px;padding:0 20px;font-size:14px}
 .selo{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(224,173,66,.5);background:rgba(0,0,0,.15);padding:7px 16px 7px 8px;border-radius:999px;font:700 13.5px Montserrat;margin-bottom:26px}
 .selo b{background:var(--ouro2);color:#2a1c02;border-radius:99px;padding:3px 10px;font-weight:800}
 .hero h1{font-size:clamp(40px,5.3vw,66px);font-weight:900}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}.hero h1 .ln>span{display:inline-block;animation:up 1s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.12s}.hero h1 .ln:nth-child(3)>span{animation-delay:.24s}
+.hero .selo{animation:pop .7s .05s both}.hero .lead{animation:up .9s .35s both}.hero .ctas{animation:up .9s .48s both}.provas{animation:up .9s .6s both}
+.hero-fig{animation:up 1.1s .25s cubic-bezier(.2,.7,.2,1) both}
+.hero .frame canvas{transform-origin:60% 60%;animation:kb 8.4s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+.tiles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tiles i{position:absolute;width:var(--s);height:var(--s);border:2px solid rgba(224,173,66,.22);border-radius:8px;animation:floaty var(--t) ease-in-out infinite;--r:12deg}
+.tiles i:nth-child(2n){border-color:rgba(255,255,255,.08);background:rgba(255,255,255,.025)}
+@keyframes popc{0%{opacity:0;transform:translateX(-50%) scale(.6)}70%{transform:translateX(-50%) scale(1.05)}100%{opacity:1;transform:translateX(-50%)}}
+.pill{animation:popc .8s 1s both}
 .hero h1 em{font-style:normal;color:var(--ouro2)}
 .hero .lead{font-size:clamp(17px,1.5vw,19px);color:rgba(255,255,255,.86);max-width:31em;margin:24px 0 32px}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
@@ -80,17 +100,18 @@ header .btn{min-height:46px;padding:0 20px;font-size:14px}
 @media(max-width:940px){.hero .wrap{grid-template-columns:1fr;padding-top:48px;gap:40px}.pill{white-space:normal;width:86%}}
 </style>
 <section class="hero" id="topo">
+  <div class="tiles" aria-hidden="true"><i style="--s:70px;--t:9s;left:4%;top:12%"></i><i style="--s:120px;--t:12s;left:44%;top:70%;--r:-8deg"></i><i style="--s:46px;--t:7s;left:50%;top:8%"></i><i style="--s:90px;--t:11s;right:3%;top:6%"></i><i style="--s:60px;--t:10s;left:20%;bottom:6%"></i><i style="--s:34px;--t:6s;right:8%;bottom:12%"></i></div>
   <div class="wrap">
     <div>
       <span class="selo"><b>Desde 1989</b>Caxias do Sul e região</span>
-      <h1>Sua obra começa na <em>D'Vitória</em>.</h1>
-      <p class="lead">Do básico ao acabamento, tudo num só lugar. E antes de escolher o piso e o revestimento, veja como o seu ambiente vai ficar no nosso simulador.</p>
+      <h1><span class="ln"><span>Sua obra</span></span><span class="ln"><span>começa na</span></span><span class="ln"><span><em>D'Vitória</em>.</span></span></h1>
+      <p class="lead">Do básico ao acabamento, tudo num só lugar. Antes de escolher o piso, a pedra ou o revestimento da parede, veja como o seu ambiente vai ficar no nosso simulador.</p>
       <div class="ctas">
         <a class="btn b-ouro" href="#simulador">Simular meu ambiente</a>
         <a class="btn b-linha" href="https://wa.me/5554984468562?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Orçamento no WhatsApp</a>
       </div>
       <div class="provas">
-        <div><b>35+</b>anos atendendo<br>a região</div>
+        <div><b><span data-count="35">0</span>+</b>anos atendendo<br>a região</div>
         <div><b>Do básico</b>ao acabamento,<br>numa loja só</div>
         <div><b>Grupo VIP</b>ofertas direto<br>no WhatsApp</div>
       </div>
@@ -98,12 +119,22 @@ header .btn{min-height:46px;padding:0 20px;font-size:14px}
     <div class="hero-fig">
       <div class="frame">
         <canvas id="heroCv" class="sim-cv" width="1440" height="900" aria-label="Ambiente decorado mudando de piso e parede"></canvas>
-        <div class="combo" id="heroCombo" aria-live="polite"><b>Sala</b>Vinílico carvalho + painel ripado</div>
+        <div class="combo" id="heroCombo" aria-live="polite"><b>Sala</b>Carregando…</div>
       </div>
       <div class="pill">Tudo o que seu lar precisa, você encontra aqui.</div>
     </div>
   </div>
 </section>
+
+<style>
+.mq{background:var(--ouro2);color:#1f1602;overflow:hidden;white-space:nowrap;border-block:1px solid rgba(0,0,0,.08)}
+.mq div{display:inline-flex;gap:0;animation:mq 38s linear infinite;padding:15px 0}
+.mq span{display:inline-flex;align-items:center;gap:14px;font:800 15px Montserrat;padding:0 22px}
+.mq span::after{content:"";width:9px;height:9px;background:var(--v);transform:rotate(45deg);margin-left:22px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq:hover div{animation-play-state:paused}
+</style>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
 
 <style>
 .sim{background:var(--creme);padding:96px 0 100px}
@@ -120,6 +151,17 @@ header .btn{min-height:46px;padding:0 20px;font-size:14px}
 .sim-cv{display:block;width:100%;height:auto;aspect-ratio:16/10}
 .loading{position:absolute;inset:0;display:grid;place-items:center;background:rgba(247,242,232,.6);font:700 14px Montserrat;color:var(--v);opacity:0;pointer-events:none;transition:opacity .2s}
 .loading.on{opacity:1}
+.cmpbtn{position:absolute;right:14px;top:14px;z-index:3;display:flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:99px;border:0;background:rgba(255,255,255,.94);font:800 13px Montserrat;color:var(--v2);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.15);transition:transform .15s}
+.cmpbtn:hover{transform:translateY(-2px)}.cmpbtn[aria-pressed=true]{background:var(--v);color:#fff}
+.handle{position:absolute;top:0;bottom:0;width:0;z-index:2;display:none;cursor:ew-resize;touch-action:none}
+.handle::before{content:"";position:absolute;top:0;bottom:0;left:-1.5px;width:3px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.35)}
+.handle b{position:absolute;top:50%;left:-24px;width:48px;height:48px;margin-top:-24px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.3);color:var(--v)}
+.stage.cmp .handle{display:block}.stage.cmp{cursor:ew-resize;touch-action:pan-y}
+.lbl{position:absolute;top:66px;z-index:2;display:none;background:rgba(10,52,28,.85);color:#fff;font:800 12px Montserrat;padding:6px 12px;border-radius:99px}
+.stage.cmp .lbl{display:block}.lbl.l{left:14px}.lbl.r{right:14px}
+.tagc span{animation:pop .45s both}.tagc span:nth-child(2){animation-delay:.08s}
+.sw button{animation:pop .5s both;animation-delay:calc(var(--i) * 40ms)}
+.sw button:active{transform:scale(.92)}
 .tagc{position:absolute;left:14px;bottom:14px;display:flex;gap:8px;flex-wrap:wrap}
 .tagc span{background:rgba(255,255,255,.93);border-radius:99px;padding:7px 13px;font:700 12.5px Montserrat;box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .tagc i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;background-size:cover}
@@ -148,23 +190,26 @@ header .btn{min-height:46px;padding:0 20px;font-size:14px}
 </style>
 <section class="sim" id="simulador">
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-r>
       <div><span class="kick">Simulador de ambientes</span><h2>Veja como fica antes de quebrar a primeira parede.</h2></div>
-      <p>Escolha o ambiente e toque num piso e num revestimento. A luz, as sombras e os reflexos se ajustam na hora, como se o material já estivesse lá.</p>
+      <p>Escolha o ambiente, toque num piso e numa pedra ou revestimento de parede. A luz, as sombras e os reflexos se ajustam na hora, e o botão Antes × Depois mostra a diferença.</p>
     </div>
-    <div class="rooms" role="group" aria-label="Ambiente" id="roomBtns"></div>
+    <div class="rooms" role="group" aria-label="Ambiente" id="roomBtns" data-r></div>
     <div class="simgrid">
-      <div class="stage">
+      <div class="stage" id="stage" data-r="zoom">
         <canvas id="mainCv" class="sim-cv" width="1440" height="900" role="img" aria-label="Simulação do ambiente com o piso e a parede escolhidos"></canvas>
         <div class="loading" id="loading">Carregando ambiente…</div>
+        <button type="button" class="cmpbtn" id="cmpBtn" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v18M8 7l-4 5 4 5M16 7l4 5-4 5"/></svg>Antes × Depois</button>
+        <div class="handle" id="handle"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></b></div>
+        <span class="lbl l">Depois</span><span class="lbl r">Antes: obra crua</span>
         <div class="tagc" id="tagc"></div>
       </div>
-      <div class="panel">
+      <div class="panel" data-r="right" style="--d:2">
         <h3>Piso <small id="floorName"></small></h3>
         <div class="sw" id="floorSw" role="group" aria-label="Piso"></div>
-        <h3>Parede <small id="wallName"></small></h3>
+        <h3>Pedras e revestimentos de parede <small id="wallName"></small></h3>
         <div class="sw" id="wallSw" role="group" aria-label="Parede"></div>
-        <label class="toggle"><input type="checkbox" id="accent" checked> Aplicar só na parede de destaque</label>
+        <label class="toggle"><input type="checkbox" id="accent" checked> Revestir só a parede de destaque</label>
         <div class="resumo" id="resumo"></div>
         <a class="btn b-verde" id="quero" href="https://wa.me/5554984468562" target="_blank" rel="noopener">Quero orçar essa combinação</a>
         <div class="prontas"><p>Combinações prontas</p><div id="prontas"></div></div>
@@ -178,7 +223,10 @@ header .btn{min-height:46px;padding:0 20px;font-size:14px}
 .prod{padding:100px 0}
 .cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .cat{border:1px solid var(--line);border-radius:20px;padding:26px 22px;display:flex;flex-direction:column;gap:8px;min-height:200px;background:#fff;transition:all .2s}
-.cat:hover{border-color:transparent;box-shadow:0 24px 40px -28px rgba(10,52,28,.55);transform:translateY(-3px)}
+.cat:hover{border-color:transparent;box-shadow:0 24px 40px -28px rgba(10,52,28,.55);transform:translateY(-6px)}
+.cat .ic{transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .2s,color .2s}
+.cat:hover .ic{transform:rotate(-8deg) scale(1.12);background:var(--v);color:#fff}
+.cat.dest img{transition:transform 1.2s ease}.cat.dest:hover img{transform:scale(1.06)}
 .cat .ic{width:56px;height:56px;border-radius:16px;background:var(--vl);color:var(--v);display:grid;place-items:center;margin-bottom:10px}
 .cat h3{font-size:19px;font-weight:800;color:var(--v2)}
 .cat p{margin:0;font-size:15px;color:var(--mute);line-height:1.5}
@@ -195,7 +243,7 @@ header .btn{min-height:46px;padding:0 20px;font-size:14px}
 </style>
 <section class="prod" id="produtos">
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-r>
       <div><span class="kick">Produtos</span><h2>Do básico ao acabamento.</h2></div>
       <p>Da fundação à última tomada: tudo o que sua obra ou reforma precisa, com o atendimento de quem conhece Caxias.</p>
     </div>
@@ -208,6 +256,10 @@ header .btn{min-height:46px;padding:0 20px;font-size:14px}
 .orc::before{content:"";position:absolute;right:-140px;top:-140px;width:460px;height:460px;border-radius:50%;border:70px solid rgba(255,255,255,.03)}
 .orc .head h2{color:#fff}.orc .head p{color:rgba(255,255,255,.75)}.orc .kick{color:var(--ouro2)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;position:relative}
+.steps::before{content:"";position:absolute;left:54px;right:54px;top:54px;height:2px;background:linear-gradient(90deg,var(--ouro2),rgba(224,173,66,.2));transform:scaleX(0);transform-origin:left;transition:transform 1.4s .3s cubic-bezier(.2,.7,.2,1)}
+.steps.in::before{transform:none}
+@media(max-width:860px){.steps::before{display:none}}
+.step .n{position:relative;z-index:1}
 .step{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:30px}
 .step .n{width:48px;height:48px;border-radius:50%;background:var(--ouro2);color:#2a1c02;display:grid;place-items:center;font:900 20px Montserrat;margin-bottom:20px}
 .step h3{font-size:22px;font-weight:800;margin-bottom:8px}
@@ -215,20 +267,22 @@ header .btn{min-height:46px;padding:0 20px;font-size:14px}
 .vip{margin-top:22px;background:linear-gradient(100deg,#e9b84f,#c58f1c);color:#2a1c02;border-radius:22px;padding:28px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;position:relative}
 .vip h3{font-size:26px;font-weight:900}.vip p{margin:4px 0 0;font-weight:600}
 .vip .btn{background:var(--v2);color:#fff}
+.vip{overflow:hidden}.vip::after{content:"";position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:sh 4.5s ease-in-out infinite;left:-50%}
+@keyframes sh{0%,55%{left:-50%}100%{left:130%}}
 @media(max-width:860px){.steps{grid-template-columns:1fr}}
 </style>
 <section class="orc" id="orcamento">
   <div class="wrap">
-    <div class="head">
+    <div class="head" data-r>
       <div><span class="kick">Orçamento</span><h2>Orçamento sem sair da obra.</h2></div>
       <p>Chama no WhatsApp com a lista ou uma foto e a nossa equipe cuida do resto.</p>
     </div>
-    <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Mande sua lista</h3><p>Pode ser a lista do pedreiro, uma foto do projeto ou a combinação que você montou no simulador.</p></div>
-      <div class="step"><div class="n">2</div><h3>Receba o orçamento</h3><p>A equipe confere os itens, sugere o que falta e monta o orçamento pra você.</p></div>
-      <div class="step"><div class="n">3</div><h3>Combine a retirada</h3><p>Aprovou? É só combinar com a equipe como você quer receber ou retirar o material.</p></div>
+    <div class="steps" data-r>
+      <div class="step" data-r style="--d:1"><div class="n">1</div><h3>Mande sua lista</h3><p>Pode ser a lista do pedreiro, uma foto do projeto ou a combinação que você montou no simulador.</p></div>
+      <div class="step" data-r style="--d:3"><div class="n">2</div><h3>Receba o orçamento</h3><p>A equipe confere os itens, sugere o que falta e monta o orçamento pra você.</p></div>
+      <div class="step" data-r style="--d:5"><div class="n">3</div><h3>Combine a retirada</h3><p>Aprovou? É só combinar com a equipe como você quer receber ou retirar o material.</p></div>
     </div>
-    <div class="vip">
+    <div class="vip" data-r>
       <div><h3>Entre no grupo VIP D'Vitória</h3><p>Ofertas, lives e novidades da loja direto no seu WhatsApp.</p></div>
       <a class="btn" href="https://wa.link/9ly65t" target="_blank" rel="noopener">Quero participar</a>
     </div>
@@ -247,14 +301,14 @@ header .btn{min-height:46px;padding:0 20px;font-size:14px}
 .info .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
 .b-claro{background:var(--creme);color:var(--ink)}
 .foto{border-radius:24px;overflow:hidden;position:relative;min-height:380px}
-.foto img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.foto img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform 1.2s ease}.foto:hover img{transform:scale(1.06)}
 .foto span{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.93);border-radius:99px;padding:6px 12px;font:700 12.5px Montserrat}
 @media(max-width:980px){.lojagrid{grid-template-columns:1fr 1fr}.info{grid-column:1/-1}}
 @media(max-width:560px){.lojagrid{grid-template-columns:1fr}.foto{min-height:340px}}
 </style>
 <section class="loja" id="loja">
   <div class="wrap lojagrid">
-    <div class="info">
+    <div class="info" data-r="left">
       <div><span class="kick">A loja</span><h2>Vem escolher com calma, a gente te ajuda.</h2></div>
       <dl>
         <div><dt>Endereço</dt><dd>Rua Fiorindo Fochesatto, 641 · Esplanada<br>Caxias do Sul/RS · 95096-400</dd></div>
@@ -267,8 +321,8 @@ header .btn{min-height:46px;padding:0 20px;font-size:14px}
         <a class="btn b-claro" href="https://www.instagram.com/dvitoria.oficial/" target="_blank" rel="noopener">Ver Instagram</a>
       </div>
     </div>
-    <div class="foto"><img src="assets/fachada.jpg" alt="Fachada verde da loja D'Vitória com escadas e produtos expostos na entrada" loading="lazy"><span>Nossa loja no Esplanada</span></div>
-    <div class="foto"><img src="assets/totem.jpg" alt="Totem da D'Vitória na rua da loja" loading="lazy"><span>Fácil de achar</span></div>
+    <div class="foto" data-r style="--d:2"><img src="assets/fachada.jpg" alt="Fachada verde da loja D'Vitória com escadas e produtos expostos na entrada" loading="lazy"><span>Nossa loja no Esplanada</span></div>
+    <div class="foto" data-r style="--d:4"><img src="assets/totem.jpg" alt="Totem da D'Vitória na rua da loja" loading="lazy"><span>Fácil de achar</span></div>
   </div>
 </section>
 
@@ -330,7 +384,7 @@ function marble(seed, base, veins, tileM, px = 512) {
   return T(c, [tileM * 2, tileM * 2]);
 }
 function wood(seed, tones) {   // réguas 20 x 150 cm
-  const k = 400, pw = .2 * k, pl = 1.5 * k, cols = 6, W = pw * cols, H = pl * 2, c = cv(W, H), x = c.getContext('2d'), r = rng(seed);
+  const k = 400, pw = .2 * k, pl = 1.2 * k, cols = 6, W = pw * cols, H = pl * 2, c = cv(W, H), x = c.getContext('2d'), r = rng(seed);
   for (let i = 0; i < cols; i++) {
     const off = r() * pl;
     for (let n = -1; n < 3; n++) {
@@ -345,7 +399,7 @@ function wood(seed, tones) {   // réguas 20 x 150 cm
       x.fillStyle = 'rgba(40,22,10,.5)'; x.fillRect(X, y, pw, 2); x.fillRect(X, y, 2, pl);
     }
   }
-  return T(c, [cols * .2, 3]);
+  return T(c, [cols * .2, 2.4]);
 }
 function cement(seed, base, tileM = 1.2, px = 512) {
   const c = cv(px, px), x = c.getContext('2d'), r = rng(seed);
@@ -429,9 +483,67 @@ function greenTile(seed) {   // 7,5 x 30 cm
   return T(c, [n * .075, .3]);
 }
 
+function bevelRect(x, X, Y, w, h, col, e = 3) {
+  x.fillStyle = col; x.fillRect(X, Y, w, h);
+  x.fillStyle = 'rgba(255,255,255,.28)'; x.fillRect(X, Y, w, e); x.fillRect(X, Y, e, h);
+  x.fillStyle = 'rgba(0,0,0,.30)'; x.fillRect(X, Y + h - e, w, e); x.fillRect(X + w - e, Y, e, h);
+}
+function filete(seed, pal, gap = '#2e2924') {   // canjiquinha / filete de pedra (60 x 60 cm)
+  const k = 1000, S = 600, c = cv(S, S), x = c.getContext('2d'), r = rng(seed);
+  x.fillStyle = gap; x.fillRect(0, 0, S, S);
+  let hs = [], t = 0; while (t < S) { const h = 18 + r() * 22; hs.push(h); t += h; } hs = hs.map(h => h * S / t);
+  let y = 0;
+  for (const h of hs) {
+    let X = -r() * 200;
+    while (X < S) {
+      const w = 50 + r() * 190, inset = 1 + r() * 4, col = pal[Math.floor(r() * pal.length)];
+      for (const dx of [-S, 0, S]) {
+        bevelRect(x, X + dx + 1, y + inset, w - 3, h - inset * 2, col, 2.5);
+        x.fillStyle = `rgba(${r() < .5 ? '0,0,0' : '255,255,255'},.08)`; x.fillRect(X + dx + w * .3 * r(), y + inset + 2, w * .4, h * .3);
+      }
+      X += w + 1 + r() * 4;
+    }
+    y += h;
+  }
+  speck(x, r, S, S, 9000, ['rgba(0,0,0,.18)', 'rgba(255,255,255,.14)']);
+  return T(c, [S / k, S / k]);
+}
+function saoTome(seed) {   // pedra São Tomé em cacos retangulares (80 x 80 cm)
+  const k = 1000, S = 800, c = cv(S, S), x = c.getContext('2d'), r = rng(seed);
+  x.fillStyle = '#cbbf9f'; x.fillRect(0, 0, S, S);
+  const pal = ['#ecdfb8', '#e2d09f', '#f1e6c8', '#dcc48f', '#e8d6aa', '#d9c9a0'];
+  const rows = [100, 150, 200, 150, 200]; let y = 0;
+  for (const h of rows) {
+    let X = -r() * 300;
+    while (X < S) {
+      const w = 150 + r() * 250, col = pal[Math.floor(r() * pal.length)];
+      for (const dx of [-S, 0, S]) {
+        bevelRect(x, X + dx + 3, y + 3, w - 6, h - 6, col, 3);
+        for (let i = 0; i < 5; i++) { x.fillStyle = `rgba(${r() < .6 ? '170,110,50' : '120,100,70'},${.05 + r() * .1})`; x.beginPath(); x.ellipse(X + dx + r() * w, y + r() * h, 8 + r() * 40, 4 + r() * 18, r() * 3, 0, 7); x.fill(); }
+      }
+      X += w;
+    }
+    y += h;
+  }
+  speck(x, r, S, S, 12000, ['rgba(0,0,0,.08)', 'rgba(255,255,255,.12)', 'rgba(150,100,40,.10)']);
+  return T(c, [S / k, S / k]);
+}
+function relevo3d() {   // cerâmica branca com relevo em ondas (30 x 60 cm)
+  const W = 300, H = 600, c = cv(W, H), x = c.getContext('2d'), id = x.createImageData(W, H), d = id.data;
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+    const ph = (i / W) * Math.PI * 2 * 3 + Math.sin(j / H * Math.PI * 2) * 1.6;
+    const sl = Math.cos(ph);   // inclinação → luz vindo da esquerda
+    let v = 226 + sl * 22;
+    if (i < 2 || j < 2) v = 175;
+    const o = (j * W + i) * 4; d[o] = v; d[o + 1] = v - 1; d[o + 2] = v - 4; d[o + 3] = 255;
+  }
+  x.putImageData(id, 0, 0);
+  return T(c, [.3, .6]);
+}
+
 /* catálogo: k = intensidade do brilho (reflexo) */
 const FLOORS = [
-  { id: 'madeira', nome: 'Vinílico carvalho', fmt: 'Régua 20×150', k: 1, t: () => wood(7, ['#9a7d5e', '#917558', '#a28565', '#8a6e52', '#977a5b']) },
+  { id: 'madeira', nome: 'Porcelanato amadeirado', fmt: 'Régua 20×120', k: 1, t: () => wood(7, ['#9a7d5e', '#917558', '#a28565', '#8a6e52', '#977a5b']) },
   { id: 'marmore', nome: 'Porcelanato marmorizado', fmt: '90×90 polido', k: 5, t: () => marble(11, ['#f5f3ef', '#ebe8e2'], ['rgba(120,120,128,A)', 'rgba(150,140,120,A)'], .9) },
   { id: 'cimento', nome: 'Cimento queimado', fmt: 'Porcelanato 120×120', k: 1, t: () => cement(3, '#8f8e8b') },
   { id: 'hidraulico', nome: 'Ladrilho hidráulico', fmt: '20×20', k: 1.3, t: hydraulic },
@@ -439,22 +551,23 @@ const FLOORS = [
   { id: 'grafite', nome: 'Grafite acetinado', fmt: '60×60', k: 3, t: () => stone(9, '#4a4c4f') },
 ];
 const WALLS = [
-  { id: 'gelo', nome: 'Pintura branco gelo', k: .6, t: () => paint('#ebe7df', 1) },
-  { id: 'salvia', nome: 'Pintura verde sálvia', k: .6, t: () => paint('#a2ae98', 2) },
-  { id: 'ripado', nome: 'Painel ripado', k: .5, t: () => slats(4) },
-  { id: 'metro', nome: 'Metrô branco', k: 5, t: subway },
-  { id: 'tijolo', nome: 'Tijolinho', k: 0, t: () => brick(8) },
-  { id: 'marmoreP', nome: 'Marmorizado', k: 4, t: () => marble(21, ['#f2efe9', '#e5e0d7'], ['rgba(110,110,118,A)', 'rgba(170,150,110,A)'], .6) },
-  { id: 'floresta', nome: 'Verde floresta', k: 5, t: () => greenTile(6) },
+  { id: 'canjiquinha', nome: 'Pedra canjiquinha', fmt: 'Filete natural', k: .2, t: () => filete(13, ['#b9a98f', '#a8987e', '#c9bba1', '#9c8b72', '#b3a184', '#8f7f69']) },
+  { id: 'saotome', nome: 'Pedra São Tomé', fmt: 'Cacos retangulares', k: .35, t: () => saoTome(17) },
+  { id: 'ferro', nome: 'Filete pedra ferro', fmt: 'Filete natural', k: .45, t: () => filete(29, ['#4b4743', '#5a544e', '#3f3b38', '#625a51', '#544c44', '#6e6153'], '#1c1a18') },
+  { id: 'relevo', nome: 'Cerâmica 3D ondas', fmt: '30×60 relevo', k: 1.5, t: relevo3d },
+  { id: 'metro', nome: 'Cerâmica metrô branca', fmt: '10×20', k: 5, t: subway },
+  { id: 'tijolo', nome: 'Plaqueta tijolinho', fmt: '6×23', k: 0, t: () => brick(8) },
+  { id: 'marmoreP', nome: 'Porcelanato marmorizado', fmt: '60×120', k: 4, t: () => marble(21, ['#f2efe9', '#e5e0d7'], ['rgba(110,110,118,A)', 'rgba(170,150,110,A)'], .6) },
+  { id: 'floresta', nome: 'Cerâmica verde floresta', fmt: '7,5×30', k: 5, t: () => greenTile(6) },
 ];
-const TEX = {};
+const TEX = { base: paint('#ebe7df', 1) }; TEX.base.k = .6;
 [...FLOORS, ...WALLS].forEach(o => { TEX[o.id] = o.t(); TEX[o.id].k = o.k; });
 const thumb = id => { const t = TEX[id], S = 132, c = cv(S, S), x = c.getContext('2d'); const pxm = t.c.width / t.mw, sc = S / (.5 * pxm); const p = x.createPattern(t.c, 'repeat'); p.setTransform(new DOMMatrix([sc, 0, 0, sc, 0, 0])); x.fillStyle = p; x.fillRect(0, 0, S, S); return c.toDataURL('image/jpeg', .85); };
 
 const ROOMS = {
-  sala: { nome: 'Sala', piso: 'madeira', parede: 'ripado' },
+  sala: { nome: 'Sala', piso: 'madeira', parede: 'canjiquinha' },
   cozinha: { nome: 'Cozinha', piso: 'cimento', parede: 'metro' },
-  quarto: { nome: 'Quarto', piso: 'madeira', parede: 'salvia' },
+  quarto: { nome: 'Quarto', piso: 'madeira', parede: 'relevo' },
   banheiro: { nome: 'Banheiro', piso: 'hidraulico', parede: 'floresta' },
 };
 const ICONS = {
@@ -478,28 +591,36 @@ in vec2 p; out vec2 uv; void main(){ uv = p*.5+.5; gl_Position = vec4(p,0.,1.); 
 const FS = `#version 300 es
 precision highp float;
 in vec2 uv; out vec4 o;
-uniform sampler2D B, D, G, C, Tf, Tb, Ts;
-uniform vec2 sf, sb, ss; uniform vec3 kk;
-uniform vec3 co; uniform mat3 R; uniform float fl, shy, asp, xl, xr, yb;
+uniform sampler2D B, D, G, C, F1, W1, S1, F0, W0, S0;
+uniform vec2 sf1, sb1, ss1, sf0, sb0, ss0; uniform vec3 k1, k0;
+uniform vec3 co; uniform mat3 R; uniform float fl, shy, asp, xl, xr, yb, wp, mode;
 vec3 dec(vec3 e){ e = pow(e, vec3(2.2)); e = min(e, vec3(.9995)); return e/(1.-e); }
 vec3 aces(vec3 x){ x *= .6; x = clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14), 0., 1.);
   return mix(12.92*x, 1.055*pow(x, vec3(1./2.4))-.055, step(.0031308, x)); }
+vec3 surf(vec3 b, vec3 d, vec3 g, vec3 c, vec3 dir, sampler2D Tf, sampler2D Tb, sampler2D Ts, vec2 sf, vec2 sb, vec2 ss, vec3 kk){
+  vec3 delta = vec3(0.), pureC = vec3(0.);
+  if (c.r > .002) { float t = -co.z/dir.z; vec3 p = co + t*dir; vec3 a = texture(Tf, p.xy/sf).rgb; delta += c.r * ((a - .5)*d + (kk.x - 1.)*g); pureC += c.r * (a*d + kk.x*g); }
+  if (c.g > .002) { float t = (yb-co.y)/dir.y; vec3 p = co + t*dir; vec3 a = texture(Tb, vec2(p.x, -p.z)/sb).rgb; delta += c.g * ((a - .72)*d + (kk.y - 1.)*g); pureC += c.g * (a*d + kk.y*g); }
+  if (c.b > .002) { float xs = dir.x < 0. ? xl : xr; float t = (xs-co.x)/dir.x; vec3 p = co + t*dir; vec3 a = texture(Ts, vec2(p.y, -p.z)/ss).rgb; delta += c.b * ((a - .72)*d + (kk.z - 1.)*g); pureC += c.b * (a*d + kk.z*g); }
+  float cs = c.r + c.g + c.b;
+  vec3 col = cs > .985 ? pureC / cs : b + delta;
+  return max(col, vec3(0.));
+}
 void main(){
   vec3 b = dec(texture(B, uv).rgb), d = dec(texture(D, uv).rgb), g = dec(texture(G, uv).rgb), c = texture(C, uv).rgb;
   vec3 dir = R * vec3((uv.x-.5)*fl, ((uv.y-.5)*asp + shy)*fl, -1.);
-  vec3 col = b;
-  if (c.r > .002) { float t = -co.z/dir.z; vec3 p = co + t*dir; vec3 a = texture(Tf, p.xy/sf).rgb;
-    col += c.r * ((a - .5)*d + (kk.x - 1.)*g); }
-  if (c.g > .002) { float t = (yb-co.y)/dir.y; vec3 p = co + t*dir; vec3 a = texture(Tb, vec2(p.x, -p.z)/sb).rgb;
-    col += c.g * ((a - .72)*d + (kk.y - 1.)*g); }
-  if (c.b > .002) { float xs = dir.x < 0. ? xl : xr; float t = (xs-co.x)/dir.x; vec3 p = co + t*dir; vec3 a = texture(Ts, vec2(p.y, -p.z)/ss).rgb;
-    col += c.b * ((a - .72)*d + (kk.z - 1.)*g); }
-  o = vec4(aces(max(col, vec3(0.))), 1.);
+  vec3 nw = surf(b, d, g, c, dir, F1, W1, S1, sf1, sb1, ss1, k1);
+  vec3 od = mode > .5 ? b : surf(b, d, g, c, dir, F0, W0, S0, sf0, sb0, ss0, k0);
+  float x = mode > .5 ? uv.x : uv.x*.86 + (1.-uv.y)*.14;
+  float m = 1. - smoothstep(wp - .002, wp + .002, x);
+  vec3 col = mix(od, nw, m);
+  if (mode < .5) { float cs = min(c.r + c.g + c.b, 1.); col += vec3(1., .86, .55) * exp(-abs(x - wp)*70.) * .9 * cs * step(-.5, wp) * step(wp, 1.5); }
+  o = vec4(aces(col), 1.);
 }`;
 
 class Sim {
   constructor(canvas) {
-    this.cv = canvas;
+    this.cv = canvas; this.wp = 9; this.mode = 0;
     const gl = this.gl = canvas.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true });
     if (!gl) { this.fallback = true; return; }
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; };
@@ -507,7 +628,7 @@ class Sim {
     const bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     this.U = n => gl.getUniformLocation(pr, n);
-    ['B', 'D', 'G', 'C', 'Tf', 'Tb', 'Ts'].forEach((n, i) => gl.uniform1i(this.U(n), i));
+    ['B', 'D', 'G', 'C', 'F1', 'W1', 'S1', 'F0', 'W0', 'S0'].forEach((n, i) => gl.uniform1i(this.U(n), i));
     this.an = gl.getExtension('EXT_texture_filter_anisotropic');
     this.mat = {}; this.rooms = {};
   }
@@ -524,49 +645,68 @@ class Sim {
   }
   material(id) { return this.mat[id] || (this.mat[id] = this.tex(TEX[id].c, true, true)); }
   async room(key) {
-    if (!this.rooms[key]) {
-      const r = await loadRoom(key);
-      this.rooms[key] = { cam: r.cam, t: [r.B, r.D, r.G, r.C].map(i => this.tex(i, false, false)), B: r.B };
-    }
+    if (!this.rooms[key]) { const r = await loadRoom(key); this.rooms[key] = { cam: r.cam, t: [r.B, r.D, r.G, r.C].map(i => this.tex(i, false, false)) }; }
     return this.rooms[key];
   }
-  async show(key, floor, wall, accent) {
-    const r = await this.room(key);
-    if (this.fallback) return;
-    const gl = this.gl, c = r.cam, side = accent ? 'gelo' : wall;
+  draw() {
+    const gl = this.gl, r = this.r, c = r.cam, n = this.cur, p = this.prev || n;
     if (this.cv.width !== c.w) { this.cv.width = c.w; this.cv.height = c.h; }
     gl.viewport(0, 0, c.w, c.h); gl.useProgram(this.pr);
     r.t.forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); });
-    [floor, wall, side].forEach((id, i) => { gl.activeTexture(gl.TEXTURE4 + i); gl.bindTexture(gl.TEXTURE_2D, this.material(id)); });
-    gl.uniform2f(this.U('sf'), TEX[floor].mw, TEX[floor].mh); gl.uniform2f(this.U('sb'), TEX[wall].mw, TEX[wall].mh); gl.uniform2f(this.U('ss'), TEX[side].mw, TEX[side].mh);
-    gl.uniform3f(this.U('kk'), TEX[floor].k, TEX[wall].k, TEX[side].k);
+    [n.f, n.w, n.s, p.f, p.w, p.s].forEach((id, i) => { gl.activeTexture(gl.TEXTURE4 + i); gl.bindTexture(gl.TEXTURE_2D, this.material(id)); });
+    const set = (sfx, q) => { gl.uniform2f(this.U('sf' + sfx), TEX[q.f].mw, TEX[q.f].mh); gl.uniform2f(this.U('sb' + sfx), TEX[q.w].mw, TEX[q.w].mh); gl.uniform2f(this.U('ss' + sfx), TEX[q.s].mw, TEX[q.s].mh); gl.uniform3f(this.U('k' + sfx), TEX[q.f].k, TEX[q.w].k, TEX[q.s].k); };
+    set('1', n); set('0', p);
     gl.uniform3fv(this.U('co'), c.loc); gl.uniformMatrix3fv(this.U('R'), false, c.rot.flat());
     gl.uniform1f(this.U('fl'), c.sw / c.lens); gl.uniform1f(this.U('shy'), c.shift_y); gl.uniform1f(this.U('asp'), c.h / c.w);
     gl.uniform1f(this.U('xl'), c.xl); gl.uniform1f(this.U('xr'), c.xr); gl.uniform1f(this.U('yb'), c.yb);
+    gl.uniform1f(this.U('wp'), this.mode ? this.cmpX : this.wp); gl.uniform1f(this.U('mode'), this.mode);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
+  async show(key, floor, wall, accent, anim = true) {
+    const r = await this.room(key);
+    if (this.fallback) return;
+    const nx = { f: floor, w: wall, s: accent ? 'base' : wall };
+    const same = this.key === key && this.cur;
+    this.r = r; this.key = key;
+    if (!same || !anim || RM) { this.cur = nx; this.prev = nx; this.wp = 9; this.draw(); return; }
+    if (this.cur.f === nx.f && this.cur.w === nx.w && this.cur.s === nx.s) return;
+    this.prev = this.mode ? nx : this.cur; this.cur = nx;
+    if (this.mode) { this.draw(); return; }
+    const id = this.anim = (this.anim || 0) + 1, t0 = performance.now(), dur = 900;
+    await new Promise(done => {
+      const step = t => {
+        if (id !== this.anim) return done();
+        const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        this.wp = -.08 + e * 1.18; this.draw();
+        k < 1 ? requestAnimationFrame(step) : (this.wp = 9, this.prev = this.cur, this.draw(), done());
+      };
+      requestAnimationFrame(step);
+    });
+  }
+  compare(on, x = .5) { this.mode = on ? 1 : 0; this.cmpX = x; if (!on) this.prev = this.cur; if (this.r) this.draw(); }
 }
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ================= simulador principal ================= */
-const st = { room: 'sala', floor: 'madeira', wall: 'ripado', accent: true };
+const st = { room: 'sala', floor: 'madeira', wall: 'canjiquinha', accent: true };
 const main = new Sim($('mainCv'));
 if (main.fallback) $('mainCv').insertAdjacentHTML('afterend', '<p style="position:absolute;inset:auto 0 0 0;margin:0;padding:10px;background:#fff;font-size:14px">Seu navegador não suporta o simulador 3D. Tente pelo Chrome, Edge ou Safari atualizados.</p>');
 $('roomBtns').innerHTML = Object.entries(ROOMS).map(([k, r]) => `<button type="button" data-room="${k}" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>${r.nome}</button>`).join('');
 const TH = {}; [...FLOORS, ...WALLS].forEach(o => TH[o.id] = thumb(o.id));
-const sw = (list, box, key) => { box.innerHTML = list.map(o => `<button type="button" data-${key}="${o.id}" aria-pressed="false" aria-label="${o.nome}" title="${o.nome}" style="background-image:url(${TH[o.id]})"></button>`).join(''); };
+const sw = (list, box, key) => { box.innerHTML = list.map((o, i) => `<button type="button" data-${key}="${o.id}" aria-pressed="false" aria-label="${o.nome}" title="${o.nome}" style="--i:${i};background-image:url(${TH[o.id]})"></button>`).join(''); };
 sw(FLOORS, $('floorSw'), 'floor'); sw(WALLS, $('wallSw'), 'wall');
-const PRONTAS = [['Escandinavo', 'sala', 'madeira', 'gelo', false], ['Industrial', 'cozinha', 'cimento', 'tijolo', true], ['Clássico', 'banheiro', 'marmore', 'marmoreP', false],
-  ['Retrô', 'cozinha', 'hidraulico', 'floresta', true], ['Aconchego', 'quarto', 'travertino', 'ripado', true], ['Moderno', 'sala', 'grafite', 'salvia', true]];
+const PRONTAS = [['Rústico', 'sala', 'madeira', 'saotome', true], ['Industrial', 'cozinha', 'cimento', 'tijolo', true], ['Clássico', 'banheiro', 'marmore', 'marmoreP', false],
+  ['Retrô', 'cozinha', 'hidraulico', 'floresta', true], ['Aconchego', 'quarto', 'travertino', 'relevo', true], ['Moderno', 'sala', 'grafite', 'ferro', true]];
 $('prontas').innerHTML = PRONTAS.map((p, i) => `<button type="button" data-p="${i}">${p[0]}</button>`).join('');
 const F = id => FLOORS.find(o => o.id === id), Wl = id => WALLS.find(o => o.id === id);
-const msg = () => `Olá! Montei no simulador do site: ${ROOMS[st.room].nome.toLowerCase()} com piso ${F(st.floor).nome} (${F(st.floor).fmt}) e parede ${Wl(st.wall).nome}${st.accent ? ' só na parede de destaque' : ''}. Pode me passar um orçamento?`;
+const msg = () => `Olá! Montei no simulador do site: ${ROOMS[st.room].nome.toLowerCase()} com piso ${F(st.floor).nome} (${F(st.floor).fmt}) e parede com ${Wl(st.wall).nome} (${Wl(st.wall).fmt})${st.accent ? ' só na parede de destaque' : ''}. Pode me passar um orçamento?`;
 let busy = 0;
 async function render() {
   document.querySelectorAll('[data-room]').forEach(b => b.setAttribute('aria-pressed', b.dataset.room === st.room));
   document.querySelectorAll('[data-floor]').forEach(b => b.setAttribute('aria-pressed', b.dataset.floor === st.floor));
   document.querySelectorAll('[data-wall]').forEach(b => b.setAttribute('aria-pressed', b.dataset.wall === st.wall));
   const f = F(st.floor), w = Wl(st.wall);
-  $('floorName').textContent = `${f.nome} · ${f.fmt}`; $('wallName').textContent = w.nome; $('accent').checked = st.accent;
+  $('floorName').textContent = `${f.nome} · ${f.fmt}`; $('wallName').textContent = `${w.nome} · ${w.fmt}`; $('accent').checked = st.accent;
   $('resumo').innerHTML = `<b>${ROOMS[st.room].nome}</b> com piso <b>${f.nome}</b> e parede <b>${w.nome}</b>${st.accent ? ' na parede de destaque' : ''}.`;
   $('tagc').innerHTML = `<span><i style="background-image:url(${TH[st.floor]})"></i>${f.nome}</span><span><i style="background-image:url(${TH[st.wall]})"></i>${w.nome}</span>`;
   $('quero').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg())}`;
@@ -587,32 +727,57 @@ render().then(() => { try { $('destImg').src = $('mainCv').toDataURL('image/jpeg
 
 /* ================= vitrine do topo ================= */
 const hero = new Sim($('heroCv'));
-const SHOW = [['sala', 'madeira', 'ripado', true], ['cozinha', 'cimento', 'metro', true], ['quarto', 'travertino', 'salvia', true], ['banheiro', 'hidraulico', 'floresta', false],
-  ['sala', 'marmore', 'gelo', true], ['cozinha', 'hidraulico', 'tijolo', true], ['quarto', 'madeira', 'ripado', true], ['banheiro', 'marmore', 'marmoreP', false]];
+const SHOW = [['sala', 'madeira', 'canjiquinha', true], ['sala', 'marmore', 'saotome', true], ['sala', 'grafite', 'ferro', true],
+  ['cozinha', 'cimento', 'metro', true], ['cozinha', 'hidraulico', 'tijolo', true],
+  ['quarto', 'madeira', 'relevo', true], ['quarto', 'travertino', 'saotome', true],
+  ['banheiro', 'hidraulico', 'floresta', false], ['banheiro', 'marmore', 'marmoreP', false]];
 let hi = 0;
-const showHero = async () => {
-  const [r, f, w, a] = SHOW[hi % SHOW.length];
-  await hero.show(r, f, w, a);
-  $('heroCombo').innerHTML = `<b>${ROOMS[r].nome}</b>${F(f).nome} + ${Wl(w).nome.toLowerCase()}`;
-};
+const label = (r, f, w) => { $('heroCombo').innerHTML = `<b>${ROOMS[r].nome}</b>${F(f).nome} + ${Wl(w).nome.toLowerCase()}`; };
+const showHero = async () => { const [r, f, w, a] = SHOW[hi % SHOW.length]; label(r, f, w); await hero.show(r, f, w, a); };
 showHero().then(() => { Object.keys(ROOMS).forEach(k => loadRoom(k)); });
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(async () => {
-  const fr = $('heroCv'); fr.style.transition = 'opacity .35s'; fr.style.opacity = .15;
-  await new Promise(r => setTimeout(r, 350)); hi++; await showHero(); fr.style.opacity = 1;
-}, 4200);
+if (!RM) setInterval(async () => {
+  const nx = SHOW[(hi + 1) % SHOW.length], fr = $('heroCv');
+  if (nx[0] !== SHOW[hi % SHOW.length][0]) { fr.style.transition = 'opacity .4s'; fr.style.opacity = .1; await new Promise(r => setTimeout(r, 400)); hi++; await showHero(); fr.style.opacity = 1; }
+  else { hi++; await showHero(); }
+}, 3800);
+
+/* ================= Antes x Depois ================= */
+const stage = $('stage'), handle = $('handle');
+let cmpOn = false, drag = false;
+const setX = cx => { const b = stage.getBoundingClientRect(); const x = Math.min(.98, Math.max(.02, (cx - b.left) / b.width)); handle.style.left = x * 100 + '%'; main.compare(true, x); };
+$('cmpBtn').addEventListener('click', e => {
+  e.stopPropagation(); cmpOn = !cmpOn; $('cmpBtn').setAttribute('aria-pressed', cmpOn); stage.classList.toggle('cmp', cmpOn);
+  if (cmpOn) { handle.style.left = '50%'; main.compare(true, .5); if (!RM) { let t0 = performance.now(); const sweep = t => { const k = Math.min(1, (t - t0) / 1400); const x = .5 + Math.sin(k * Math.PI * 2) * .25 * (1 - k); handle.style.left = x * 100 + '%'; main.compare(true, x); if (k < 1 && cmpOn && !drag) requestAnimationFrame(sweep); }; requestAnimationFrame(sweep); } }
+  else main.compare(false);
+});
+stage.addEventListener('pointerdown', e => { if (!cmpOn || e.target.closest('button')) return; drag = true; stage.setPointerCapture(e.pointerId); setX(e.clientX); });
+stage.addEventListener('pointermove', e => { if (drag) setX(e.clientX); });
+['pointerup', 'pointercancel'].forEach(ev => stage.addEventListener(ev, () => drag = false));
+
+/* ================= animações de rolagem ================= */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .14, rootMargin: '0px 0px -40px 0px' });
+const watch = () => document.querySelectorAll('[data-r]:not(.in)').forEach(el => RM ? el.classList.add('in') : io.observe(el));
+document.querySelectorAll('[data-count]').forEach(el => {
+  const n = +el.dataset.count; if (RM) { el.textContent = n; return; }
+  const t0 = performance.now() + 700; const f = t => { const k = Math.max(0, Math.min(1, (t - t0) / 1600)); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f);
+});
+const MQ = ['Pisos', 'Porcelanatos', 'Pedra canjiquinha', 'Pedra São Tomé', 'Revestimentos cerâmicos', 'Argamassas e rejuntes', 'Hidráulica', 'Elétrica', 'Louças e metais', 'Forro PVC', 'Ferramentas', 'Básico da obra'];
+$('mq').innerHTML = [...MQ, ...MQ].map(t => `<span>${t}</span>`).join('');
 
 /* ================= categorias ================= */
 const CATS = [
-  ['Pisos e revestimentos', 'Porcelanatos, cerâmicas, vinílicos e revestimentos de parede pra todos os ambientes. Monte a combinação no simulador antes de escolher.', '<path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/>', 1],
-  ['Básico da obra', 'Cimento, argamassa, areia, tijolo e tudo pra começar firme.', '<path d="M3 20h18M5 20V10h14v10M5 14h14M9 10v4M15 14v6"/>'],
+  ['Pisos, pedras e revestimentos', 'Porcelanatos, cerâmicas, pedras naturais como canjiquinha e São Tomé, e revestimentos de parede pra todos os ambientes. Monte a combinação no simulador antes de escolher.', '<path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/>', 1],
+  ['Básico da obra', 'Cimento, areia, brita, tijolo e tudo pra começar firme.', '<path d="M3 20h18M5 20V10h14v10M5 14h14M9 10v4M15 14v6"/>'],
+  ['Argamassas e rejuntes', 'Pra assentar piso, pedra e cerâmica do jeito certo.', '<path d="M4 20h16M6 20l2-9h8l2 9M10 11V5h4v6"/>'],
+  ['Impermeabilizantes', 'Contra infiltração e umidade, do baldrame à laje.', '<path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z"/>'],
   ['Hidráulica', 'Tubos, conexões, registros e caixas d\'água.', '<path d="M4 8h10a4 4 0 0 1 4 4v8M4 4v8M18 20h-4"/>'],
   ['Elétrica', 'Fios, disjuntores, tomadas e iluminação.', '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'],
-  ['Tintas', 'Tintas, massas, seladores e acessórios de pintura.', '<path d="M4 4h13v6H4zM17 7h3v6h-9v3M10 16h2v6h-2z"/>'],
   ['Louças e metais', 'Vasos, cubas, torneiras e chuveiros.', '<path d="M5 10h14v2a7 7 0 0 1-14 0zM9 10V5a3 3 0 0 1 6 0"/>'],
   ['Forros e acabamentos', 'Forro PVC, rodapés, cantoneiras e o que fecha a obra com capricho.', '<path d="M3 5h18M3 10h18M3 15h18M3 20h18"/>'],
   ['Ferramentas', 'Do martelo à furadeira, pro profissional e pro faça-você-mesmo.', '<path d="M14 6l4 4M3 21l9-9M12 4l8 8-3 3-8-8z"/>'],
 ];
-$('cats').innerHTML = CATS.map(([t, p, ic, d]) => `<div class="cat${d ? ' dest' : ''}">${d ? '<img alt="" aria-hidden="true" id="destImg">' : ''}<div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></div><h3>${t}</h3><p>${p}</p>${d ? '<a href="#simulador">Abrir o simulador →</a>' : ''}</div>`).join('');
+$('cats').innerHTML = CATS.map(([t, p, ic, d], i) => `<div class="cat${d ? ' dest' : ''}" data-r style="--d:${i % 4}">${d ? '<img alt="" aria-hidden="true" id="destImg">' : ''}<div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></div><h3>${t}</h3><p>${p}</p>${d ? '<a href="#simulador">Abrir o simulador →</a>' : ''}</div>`).join('');
+watch();
 }
 </script>
 </body>
