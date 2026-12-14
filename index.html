@@ -157,7 +157,7 @@ header .btn{min-height:46px;padding:0 20px;font-size:14px}
 .rooms button[aria-pressed=true] img{filter:none}
 .rooms button[aria-pressed=true] span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ouro2);box-shadow:0 0 0 4px rgba(224,173,66,.3)}
 @media(max-width:760px){.rooms{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 8px;margin-inline:-4px}.rooms button{flex:0 0 62%;scroll-snap-align:start}}
-.stage{position:relative;border-radius:24px;overflow:hidden;background:#0a341c;box-shadow:0 50px 90px -40px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.1)}
+.stage{position:relative;z-index:1;isolation:isolate;border-radius:24px;overflow:hidden;background:#0a341c;box-shadow:0 50px 90px -40px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.1)}
 .stage:fullscreen{border-radius:0;display:grid;place-items:center;background:#000}.stage:fullscreen .sim-cv{max-height:100vh;width:auto;max-width:100%}
 .sim-cv{display:block;width:100%;height:auto;aspect-ratio:16/10}
 .loading{position:absolute;inset:0;display:grid;place-items:center;background:rgba(6,46,24,.55);font:800 14px Montserrat;color:#fff;opacity:0;pointer-events:none;transition:opacity .2s;z-index:4}
@@ -178,7 +178,7 @@ header .btn{min-height:46px;padding:0 20px;font-size:14px}
 .dica{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;background:rgba(6,46,24,.82);color:#fff;font:700 13px Montserrat;padding:9px 16px;border-radius:99px;display:flex;align-items:center;gap:8px;transition:opacity .4s;pointer-events:none;white-space:nowrap}
 .dica.off{opacity:0}
 .stage.cmp .dica{opacity:0}
-.dock{position:relative;z-index:3;margin:-56px 22px 0;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);background:#fff;color:var(--ink);border-radius:24px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.dock{position:relative;z-index:5;margin:-56px 22px 0;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);background:#fff;color:var(--ink);border-radius:24px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
 .mats{padding:22px 24px 18px;border-right:1px solid var(--line)}
 .tabs{display:flex;gap:6px;background:var(--creme);padding:5px;border-radius:99px;width:max-content;max-width:100%}
 .tabs button{border:0;background:transparent;min-height:42px;padding:0 18px;border-radius:99px;font:800 14px Montserrat;color:var(--mute);cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .2s}
@@ -192,6 +192,7 @@ header .btn{min-height:46px;padding:0 20px;font-size:14px}
 .filt button{border:1.5px solid var(--line);background:#fff;min-height:36px;padding:0 13px;border-radius:99px;font:700 12.5px Montserrat;color:var(--mute);cursor:pointer}
 .filt button[aria-pressed=true]{border-color:var(--v);color:var(--v);background:var(--vl)}
 .car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px 4px 12px;margin:0 -4px;scrollbar-width:thin}
+.car button:focus-visible{outline-offset:3px;border-radius:14px}
 .car button{flex:0 0 128px;scroll-snap-align:start;border:0;background:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit;animation:pop .45s both;animation-delay:calc(var(--i) * 45ms)}
 .car .im{display:block;height:96px;border-radius:14px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);position:relative;transition:transform .2s,box-shadow .2s}
 .car button:hover .im{transform:translateY(-3px)}
@@ -765,9 +766,10 @@ async function render() {
   $('accent').checked = st.accent;
   $('chip').innerHTML = `<b>${ROOMS[st.room].nome}</b>${f.nome} + ${w.nome.toLowerCase()}`;
   $('quero').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg())}`;
-  const id = ++busy, t = setTimeout(() => id === busy && $('loading').classList.add('on'), 150);
+  const id = ++busy, need = !main.rooms || !main.rooms[st.room];
+  const t = need ? setTimeout(() => id === busy && $('loading').classList.add('on'), 150) : 0;
   try { await main.show(st.room, st.floor, st.wall, st.accent); } catch (e) { console.error(e); }
-  clearTimeout(t); if (id === busy) $('loading').classList.remove('on');
+  clearTimeout(t); $('loading').classList.remove('on');
 }
 let touched = false;
 document.addEventListener('click', e => {
